@@ -91,9 +91,9 @@ const RESTAURANTES: RubroData = {
   glyph: "restaurantes",
   product: "ERP para restaurantes",
   meta: {
-    title: "Sistema para restaurantes con comandas, carta QR y pantalla de cocina | Createam",
+    title: "Sistema para restaurantes con comandas y carta QR | Createam",
     description:
-      "Software para restaurantes en Perú: mesas en vivo, comandas desde el celular, carta digital con QR, pantalla de cocina (KDS), dividir la cuenta, propinas y boletas o facturas SUNAT. Desde S/ 24.90 al mes.",
+      "Software para restaurantes en Perú: mesas en vivo, comandas desde el celular, carta QR, pantalla de cocina y boletas SUNAT. Desde S/ 24.90 al mes.",
   },
   hero: {
     title: "Sistema para restaurantes",
@@ -243,9 +243,9 @@ const BODEGAS: RubroData = {
   glyph: "bodegas",
   product: "ERP",
   meta: {
-    title: "Sistema de ventas para bodegas y minimarkets con boletas SUNAT | Createam",
+    title: "Sistema de ventas para bodegas y minimarkets | Createam",
     description:
-      "Punto de venta para bodegas y minimarkets: lector de código de barras, boletas electrónicas SUNAT, Yape con detector de pagos, control de vencimientos, fiado y cierre de caja. Plan gratis hasta por 1 año.",
+      "Para bodegas y minimarkets: lector de código de barras, boletas SUNAT, detector de Yape, vencimientos, fiado y cierre de caja. Gratis hasta por 1 año.",
   },
   hero: {
     title: "Sistema de ventas para bodegas y minimarkets",
@@ -392,9 +392,9 @@ const FABRICACION: RubroData = {
   glyph: "fabricacion",
   product: "ERP",
   meta: {
-    title: "Software para vidrierías y melamina: cotización por medidas y optimizador de corte | Createam",
+    title: "Software para vidrierías y melamina | Createam",
     description:
-      "Sistema para negocios que fabrican a medida: cotiza por m² o metro lineal, calcula el precio con tus costos, optimiza el corte de planchas y perfiles, lee medidas de fotos y planos con IA y controla producción, instalación y garantías.",
+      "Cotiza por m² o metro lineal con tus costos, optimiza el corte de planchas y perfiles, lee medidas de fotos y planos con IA y controla producción y garantías.",
   },
   hero: {
     title: "Software para vidrierías y melamina",
@@ -514,9 +514,9 @@ const BARBERIAS: RubroData = {
   glyph: "barberias",
   product: "OnTurn",
   meta: {
-    title: "Sistema de reservas y citas online para barberías, salones y spas | OnTurn",
+    title: "Sistema de reservas para barberías, salones y spas | OnTurn",
     description:
-      "Agenda online para barberías, salones de belleza y spas: tus clientes reservan las 24 horas, reciben recordatorios de su cita y la aseguran con una seña por Yape o Plin. Gratis hasta por 1 año.",
+      "Agenda online para barberías, salones y spas: reservas las 24 horas, recordatorios de cita y seña por Yape o Plin. Gratis hasta por 1 año.",
   },
   hero: {
     title: "Sistema de reservas para barberías, salones y spas",

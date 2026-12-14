@@ -34,9 +34,9 @@ export const dynamic = "force-dynamic";
 
 export const metadata = pageMetadata({
   path: "/erp",
-  title: "ERP para negocios peruanos: punto de venta y facturación electrónica SUNAT | Createam",
+  title: "ERP con punto de venta y facturación SUNAT en Perú | Createam",
   description:
-    "Sistema de ventas y ERP para negocios peruanos que se arma por módulos: punto de venta, facturación electrónica SUNAT, guías de remisión, inventario, compras, contabilidad y CRM omnicanal con WhatsApp, Instagram y Messenger. Plan gratis hasta por 1 año.",
+    "Sistema de ventas y ERP por módulos: punto de venta, facturación SUNAT, guías de remisión, inventario, contabilidad y CRM omnicanal. Gratis hasta por 1 año.",
 });
 
 const BREADCRUMBS = [{ name: "Inicio", href: "/" }, { name: "ERP" }];

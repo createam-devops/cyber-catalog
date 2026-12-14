@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import HomePage from "@/components/site/HomePage";
-import { CATALOG_GROWTH, CONTACT, FAQS, LINKS } from "@/components/landing/content";
+import { CATALOG_GROWTH, FAQS } from "@/components/landing/content";
+import { ORGANIZATION, ORGANIZATION_ID } from "@/components/site/seo";
 
 // La sección «Explora productos» lee la tienda de Createam en cada visita (de la
 // copia en memoria del catálogo). No puede ser estática con renovación: el cliente
@@ -8,9 +9,9 @@ import { CATALOG_GROWTH, CONTACT, FAQS, LINKS } from "@/components/landing/conte
 export const dynamic = "force-dynamic";
 
 const SITE_URL = "https://createam.cloud";
-const title = "ERP para pymes en Perú: ventas, facturación SUNAT, inventario y CRM | Createam";
+const title = "ERP para pymes en Perú con facturación SUNAT y CRM | Createam";
 const description =
-  "El ERP que crece con tu negocio: empieza con ventas y boletas SUNAT y suma inventario, contabilidad, CRM omnicanal, tienda online y reservas cuando lo necesites. Gratis hasta por 1 año.";
+  "El ERP que crece con tu negocio: empieza con ventas y boletas SUNAT y suma inventario, contabilidad, CRM, tienda online y reservas. Gratis hasta por 1 año.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -46,24 +47,14 @@ export const metadata: Metadata = {
 const jsonLd = {
   "@context": "https://schema.org",
   "@graph": [
-    {
-      "@type": "Organization",
-      "@id": `${SITE_URL}/#organization`,
-      name: "Createam",
-      url: SITE_URL,
-      logo: `${SITE_URL}/images/createam-cloud-logo.svg`,
-      email: CONTACT.email,
-      telephone: CONTACT.phone,
-      address: { "@type": "PostalAddress", addressLocality: "Lima", addressCountry: "PE" },
-      sameAs: [LINKS.custom],
-    },
+    ORGANIZATION,
     {
       "@type": "WebSite",
       "@id": `${SITE_URL}/#website`,
       url: SITE_URL,
       name: "Createam",
       inLanguage: "es-PE",
-      publisher: { "@id": `${SITE_URL}/#organization` },
+      publisher: { "@id": ORGANIZATION_ID },
     },
     {
       "@type": "SoftwareApplication",
@@ -77,7 +68,7 @@ const jsonLd = {
         "Tienda online que recibe pedidos por WhatsApp, sin comisión por venta. Vive dentro del ERP y crece en la misma cuenta a punto de venta, facturación electrónica SUNAT, guías de remisión, compras, contabilidad y CRM.",
       featureList: ["Pedidos por WhatsApp", "Diseños por rubro", "Dirección propia o dominio propio", ...CATALOG_GROWTH.map((m) => `Crece con el ERP: ${m.title}`)],
       offers: { "@type": "Offer", price: "0", priceCurrency: "PEN", description: "Prueba gratis" },
-      publisher: { "@id": `${SITE_URL}/#organization` },
+      publisher: { "@id": ORGANIZATION_ID },
     },
     {
       "@type": "SoftwareApplication",
@@ -90,7 +81,7 @@ const jsonLd = {
         "Sistema de ventas modular para negocios peruanos: punto de venta y caja, facturación electrónica y guías de remisión a SUNAT, inventario, compras, contabilidad, CRM omnicanal con WhatsApp, Instagram y Messenger y tienda online (Catálogo Digital).",
       featureList: ["Punto de venta y caja", "Facturación electrónica SUNAT", "Guías de remisión", "Inventario y almacenes", "Compras y proveedores", "Contabilidad", "CRM omnicanal", "Tienda online"],
       offers: { "@type": "Offer", price: "0", priceCurrency: "PEN", description: "Plan gratis" },
-      publisher: { "@id": `${SITE_URL}/#organization` },
+      publisher: { "@id": ORGANIZATION_ID },
     },
     {
       "@type": "SoftwareApplication",
@@ -101,7 +92,7 @@ const jsonLd = {
       url: `${SITE_URL}/onturn`,
       description: "Reservas y agenda online para barberías, spas, centros de estética y consultorios dentales, con recordatorios, lista de espera y seña por Yape o Plin.",
       offers: { "@type": "Offer", price: "0", priceCurrency: "PEN", description: "Gratis hasta por 1 año" },
-      publisher: { "@id": `${SITE_URL}/#organization` },
+      publisher: { "@id": ORGANIZATION_ID },
     },
     {
       "@type": "FAQPage",

@@ -49,6 +49,9 @@ jobs:
 
     steps:
       - uses: actions/checkout@v4
+        with:
+          # Dos commits: el paso de IndexNow compara con el anterior.
+          fetch-depth: 2
 
       - name: Preparar clave SSH
         env:
@@ -109,3 +112,18 @@ jobs:
              echo \"Health check: \$HEALTH\"
              [ \"\$HEALTH\" = '200' ] || { echo 'Health check falló'; exit 1; }
              \$DC ps"
+
+      # Con el sitio nuevo en línea, avisa a Bing (IndexNow) las páginas del sitio,
+      # solo si el commit las cambia. Si el aviso falla, el despliegue no se marca fallido.
+      - name: Avisar páginas del sitio a buscadores (IndexNow)
+        continue-on-error: true
+        run: |
+          if git rev-parse -q --verify HEAD~1 >/dev/null && git diff --quiet HEAD~1 HEAD -- \
+               src/components/site src/components/landing src/app/page.tsx src/app/layout.tsx \
+               src/app/erp src/app/catalogo-digital src/app/onturn src/app/precios src/app/aliados \
+               src/app/restaurantes src/app/bodegas-y-minimarkets src/app/fabricacion-a-medida \
+               src/app/barberias-salones-y-spas src/app/terminos src/app/privacidad src/app/sitemap.ts; then
+            echo "El commit no cambia páginas del sitio: no se avisa."
+          else
+            node scripts/indexnow-sitio.mjs
+          fi

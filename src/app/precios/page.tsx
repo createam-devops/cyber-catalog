@@ -11,7 +11,7 @@ export const metadata = pageMetadata({
   path: "/precios",
   title: "Precios del ERP, Catálogo Digital y OnTurn en soles | Createam",
   description:
-    "Planes en soles y sin permanencia: sistema de ventas con facturación electrónica SUNAT desde S/ 19.90 al mes con plan gratis hasta por 1 año, tienda online con pedidos por WhatsApp y reservas online gratis.",
+    "Planes en soles y sin permanencia: ERP con facturación SUNAT desde S/ 19.90 al mes o gratis hasta por 1 año, tienda online por WhatsApp y reservas gratis.",
 });
 
 const BREADCRUMBS = [{ name: "Inicio", href: "/" }, { name: "Precios" }];

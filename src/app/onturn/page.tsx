@@ -40,9 +40,9 @@ import {
 
 export const metadata = pageMetadata({
   path: "/onturn",
-  title: "OnTurn: sistema de reservas y agenda online para negocios con citas | Createam",
+  title: "OnTurn: sistema de reservas y agenda online para citas | Createam",
   description:
-    "Agenda y reservas online para barberías, spas, centros de estética y consultorios dentales: recordatorios de citas, lista de espera, seña por Yape o Plin y reseñas verificadas. Gratis hasta por 1 año.",
+    "Reservas online para barberías, spas, estética y consultorios dentales: recordatorios, lista de espera y seña por Yape o Plin. Gratis hasta por 1 año.",
 });
 
 const BREADCRUMBS = [{ name: "Inicio", href: "/" }, { name: "OnTurn" }];

@@ -220,9 +220,9 @@ export const MODULE_PAGES: ModulePageData[] = [
     navText: "Ventas, caja y cobros con Yape",
     icon: Monitor,
     meta: {
-      title: "Sistema de punto de venta (POS) con Yape y control de caja | Createam",
+      title: "Sistema de punto de venta (POS) con Yape y caja | Createam",
       description:
-        "Punto de venta en la nube para negocios peruanos: vende con lector de código de barras o el celular, cobra con Yape, Plin, tarjeta o efectivo, detecta Yapes falsos, controla tu caja y sigue vendiendo sin internet. Plan gratis hasta por 1 año.",
+        "POS en la nube: lector de código de barras o celular, cobros con Yape, Plin o tarjeta, detector de Yapes falsos y venta sin internet. Gratis hasta por 1 año.",
     },
     hero: {
       title: "Sistema de punto de venta (POS)",
@@ -275,9 +275,9 @@ export const MODULE_PAGES: ModulePageData[] = [
     navText: "Boletas y facturas SUNAT, notas y bajas",
     icon: FileCheck,
     meta: {
-      title: "Sistema de facturación electrónica SUNAT: boletas y facturas | Createam",
+      title: "Sistema de facturación electrónica SUNAT | Createam",
       description:
-        "Emite boletas y facturas electrónicas válidas ante SUNAT desde tu caja, con notas de crédito y débito, resumen diario y comunicación de baja. Envía el comprobante por correo o WhatsApp. Desde S/ 19.90 al mes.",
+        "Emite boletas y facturas SUNAT desde tu caja, con notas de crédito, resumen diario y bajas. Envíalas por correo o WhatsApp. Desde S/ 19.90 al mes.",
     },
     hero: {
       title: "Sistema de facturación electrónica SUNAT",
@@ -329,9 +329,9 @@ export const MODULE_PAGES: ModulePageData[] = [
     navText: "Guía de remisión electrónica (GRE) para SUNAT",
     icon: Truck,
     meta: {
-      title: "Guía de remisión electrónica (GRE) SUNAT para tus despachos | Createam",
+      title: "Guía de remisión electrónica (GRE) SUNAT | Createam",
       description:
-        "Emite guías de remisión electrónicas aceptadas por SUNAT antes de despachar, a tus clientes o entre tus almacenes, con vehículos, conductores y transportistas guardados y un enlace para compartir la guía.",
+        "Emite guías de remisión electrónicas aceptadas por SUNAT para despachos a clientes o entre almacenes, con vehículos y conductores guardados y enlace al PDF.",
     },
     hero: {
       title: "Guía de remisión electrónica (GRE)",
@@ -363,9 +363,9 @@ export const MODULE_PAGES: ModulePageData[] = [
     navText: "Almacenes, kárdex, lotes y vencimientos",
     icon: Boxes,
     meta: {
-      title: "Sistema de inventario y kárdex con control de vencimientos | Createam",
+      title: "Sistema de inventario y kárdex con vencimientos | Createam",
       description:
-        "Control de inventario en la nube: varios almacenes, kárdex con costo promedio, lotes y fechas de vencimiento, tallas y colores, alertas de stock mínimo, compras a proveedores e importación desde Excel.",
+        "Inventario en la nube: varios almacenes, kárdex con costo promedio, lotes y vencimientos, tallas y colores, alertas de stock mínimo e importación desde Excel.",
     },
     hero: {
       title: "Sistema de inventario y kárdex",
@@ -416,9 +416,9 @@ export const MODULE_PAGES: ModulePageData[] = [
     navText: "Asientos automáticos, libro diario y mayor",
     icon: BookOpen,
     meta: {
-      title: "Sistema contable automático para pymes: libro diario y mayor | Createam",
+      title: "Sistema contable automático para pymes | Createam",
       description:
-        "Contabilidad automática para tu negocio: cada venta, compra, cobro y movimiento de caja genera su asiento. Libro diario, mayor por cuenta, resumen del mes con el impuesto a pagar y exportación a Excel para tu contador.",
+        "Contabilidad automática: cada venta, compra, cobro y movimiento de caja genera su asiento. Libro diario, mayor, impuesto del mes y Excel para tu contador.",
     },
     hero: {
       title: "Sistema contable para pymes",
@@ -462,9 +462,9 @@ export const MODULE_PAGES: ModulePageData[] = [
     navText: "WhatsApp, Instagram, Messenger y Meta Ads",
     icon: MessagesSquare,
     meta: {
-      title: "CRM omnicanal: WhatsApp, Instagram, Messenger y Meta Ads en una bandeja | Createam",
+      title: "CRM omnicanal: WhatsApp, Instagram y Messenger | Createam",
       description:
-        "CRM para vender por chat: varias líneas de WhatsApp (API oficial y por QR), Instagram, Messenger y leads de Meta Ads en una bandeja compartida, con chatbot, IA, embudo de ventas y cotizaciones desde el chat.",
+        "CRM para vender por chat: varias líneas de WhatsApp, Instagram, Messenger y leads de Meta Ads en una bandeja, con chatbot, IA, embudo y cotizaciones.",
     },
     hero: {
       title: "CRM omnicanal para WhatsApp, Instagram y Messenger",
@@ -547,9 +547,9 @@ export const MODULE_PAGES: ModulePageData[] = [
     navText: "Servicio técnico, agenda y garantías",
     icon: Wrench,
     meta: {
-      title: "Sistema de órdenes de servicio técnico con agenda y garantías | Createam",
+      title: "Sistema de órdenes de servicio técnico | Createam",
       description:
-        "Software para talleres y servicio técnico: órdenes de servicio con técnico asignado, diagnóstico, repuestos, fotos y firma, agenda del equipo, garantías con constancia y enlace para que el cliente vea su orden.",
+        "Software para talleres y servicio técnico: órdenes con técnico asignado, diagnóstico, repuestos, fotos y firma, agenda del equipo y garantías con constancia.",
     },
     hero: {
       title: "Sistema de órdenes de servicio técnico",

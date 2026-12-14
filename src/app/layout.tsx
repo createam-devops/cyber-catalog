@@ -17,8 +17,10 @@ const daysOne = Days_One({
 });
 
 export const metadata: Metadata = {
-  title: "Createam - Ideas Creativas en la Nube",
-  description: "Plataformas SaaS diseñadas para convertir la tecnología en rentabilidad. Gestión de Turnos, Catálogo Digital y POS Integral.",
+  // Título por defecto de las páginas sin metadatos propios (ingreso, panel).
+  // El anterior, «Ideas Creativas en la Nube», seguía guardado en buscadores e IA.
+  title: "Createam: ERP, Catálogo Digital y OnTurn para negocios en Perú",
+  description: "Software en la nube para negocios peruanos: el ERP de Createam con facturación SUNAT, Catálogo Digital para vender por WhatsApp y OnTurn para reservas.",
   icons: {
     icon: [
       { url: '/favicon.ico', type: 'image/x-icon', sizes: '32x32' },

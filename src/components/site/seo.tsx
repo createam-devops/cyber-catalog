@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { CONTACT } from "@/components/landing/content";
 import type { Faq } from "./ui";
 
 // Metadatos y datos estructurados comunes de las páginas del sitio.
@@ -6,7 +7,40 @@ import type { Faq } from "./ui";
 export const SITE_URL = "https://createam.cloud";
 const OG_IMAGE = `${SITE_URL}/images/landing/og.png`;
 
-export const ORGANIZATION_ID = `${SITE_URL}/#organization`;
+/**
+ * Createam es una sola empresa con dos sitios: createam.io (sistemas a medida) y
+ * createam.cloud (productos). Los dos describen el mismo nodo, con el mismo @id,
+ * logo y perfiles, para que Google y los asistentes de IA los unan en una sola
+ * empresa. Antes createam.cloud declaraba otra (`createam.cloud/#organization`).
+ * Si cambia un dato o un perfil, cambiarlo también en createam.io
+ * (Createam_Static_v2: tools/build_commercial.py y tools/build_en.py).
+ */
+export const ORGANIZATION_ID = "https://createam.io/#organization";
+
+export const ORGANIZATION = {
+  "@type": "Organization",
+  "@id": ORGANIZATION_ID,
+  name: "Createam",
+  url: "https://createam.io/",
+  logo: "https://createam.io/logo.png",
+  foundingDate: "2017",
+  description:
+    "Empresa peruana de software, en Lima desde 2017: hace sistemas, páginas web y aplicaciones a medida (createam.io) y ofrece en la nube su ERP, Catálogo Digital y OnTurn (createam.cloud).",
+  address: { "@type": "PostalAddress", addressLocality: "Lima", addressCountry: "PE" },
+  sameAs: [
+    "https://www.instagram.com/createam.io/",
+    "https://www.facebook.com/createam.io/",
+    "https://www.linkedin.com/company/createam-io/",
+    "https://createam.cloud/",
+  ],
+  contactPoint: {
+    "@type": "ContactPoint",
+    contactType: "sales",
+    email: CONTACT.email,
+    telephone: CONTACT.phone,
+    availableLanguage: ["es", "en"],
+  },
+};
 
 /** Título, descripción, dirección canónica e imagen para compartir de una página. */
 export function pageMetadata({ path, title, description }: { path: string; title: string; description: string }): Metadata {
