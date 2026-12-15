@@ -4,6 +4,7 @@ import { WhatsAppIcon } from "@/lib/storefront/whatsapp-icon";
 import SignupForm from "@/components/registro/SignupForm";
 import SiteShell from "@/components/site/SiteShell";
 import { HeroSky } from "@/components/site/motion";
+import { ORGANIZATION_ID } from "@/components/site/seo";
 import { CATALOG_GROWTH, CONTACT, LINKS } from "@/components/landing/content";
 import { ERP_PASSWORD_RULE, erpLoginBase, erpSignupPlanCode } from "@/lib/server/erp/signup";
 
@@ -84,7 +85,7 @@ const jsonLd = {
         "Tienda online para negocios peruanos que recibe pedidos por WhatsApp. Vive dentro del ERP, así que puede crecer a punto de venta, facturación electrónica SUNAT, guías de remisión, compras, contabilidad y CRM omnicanal con WhatsApp, Instagram y Messenger en la misma cuenta.",
       featureList: [...BENEFITS.map((b) => b.title), ...CATALOG_GROWTH.map((m) => `Crece con el ERP: ${m.title}`)],
       offers: { "@type": "Offer", price: "0", priceCurrency: "PEN", description: "Prueba gratis" },
-      publisher: { "@type": "Organization", "@id": "https://createam.cloud/#organization", name: "Createam", url: "https://createam.cloud" },
+      publisher: { "@id": ORGANIZATION_ID },
     },
     {
       "@type": "FAQPage",

@@ -26,7 +26,7 @@ export const metadata = pageMetadata({
   path: "/aliados",
   title: "Programa de Aliados del ERP: gana comisiones cada mes | Createam",
   description:
-    "Programa de aliados y referidos del ERP: recomienda el sistema, instálalo o lleva la contabilidad de tus clientes y cobra una participación mensual. Para técnicos, contadores y vendedores de equipos en Perú.",
+    "Recomienda el ERP, instálalo o lleva la contabilidad de tus clientes y cobra una participación mensual. Para técnicos, contadores y vendedores de equipos.",
 });
 
 const BREADCRUMBS = [{ name: "Inicio", href: "/" }, { name: "Aliados" }];
