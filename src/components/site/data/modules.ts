@@ -416,12 +416,12 @@ export const MODULE_PAGES: ModulePageData[] = [
     navText: "Asientos automáticos, libro diario y mayor",
     icon: BookOpen,
     meta: {
-      title: "Sistema contable automático para pymes | Createam",
+      title: "Sistema contable en la nube para tu negocio | Createam",
       description:
         "Contabilidad automática: cada venta, compra, cobro y movimiento de caja genera su asiento. Libro diario, mayor, impuesto del mes y Excel para tu contador.",
     },
     hero: {
-      title: "Sistema contable para pymes",
+      title: "Sistema contable en la nube",
       lead: "Cada venta y compra se contabiliza sola. Tu contador recibe los libros listos, sin digitar.",
       points: ["Asientos automáticos", "El impuesto del mes a la vista", "Libros en Excel para tu contador"],
     },
@@ -462,9 +462,9 @@ export const MODULE_PAGES: ModulePageData[] = [
     navText: "WhatsApp, Instagram, Messenger y Meta Ads",
     icon: MessagesSquare,
     meta: {
-      title: "CRM omnicanal: WhatsApp, Instagram y Messenger | Createam",
+      title: "CRM con IA para WhatsApp, Instagram y Messenger | Createam",
       description:
-        "CRM para vender por chat: varias líneas de WhatsApp, Instagram, Messenger y leads de Meta Ads en una bandeja, con chatbot, IA, embudo y cotizaciones.",
+        "Vende por chat: varias líneas de WhatsApp, Instagram, Messenger y leads de Meta Ads en una bandeja, con un agente de IA que atiende fuera de horario.",
     },
     hero: {
       title: "CRM omnicanal para WhatsApp, Instagram y Messenger",
@@ -547,7 +547,7 @@ export const MODULE_PAGES: ModulePageData[] = [
     navText: "Servicio técnico, agenda y garantías",
     icon: Wrench,
     meta: {
-      title: "Sistema de órdenes de servicio técnico | Createam",
+      title: "Sistema para servicio técnico y talleres | Createam",
       description:
         "Software para talleres y servicio técnico: órdenes con técnico asignado, diagnóstico, repuestos, fotos y firma, agenda del equipo y garantías con constancia.",
     },

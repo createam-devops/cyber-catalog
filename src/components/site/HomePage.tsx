@@ -62,7 +62,7 @@ export default async function HomePage() {
               Software en la nube para negocios peruanos
             </p>
             <h1 className="font-landing-display text-[clamp(44px,6.4vw,80px)] font-bold leading-[1.0] tracking-[-0.01em] text-site-on-ink">
-              El ERP para pymes que crece con tu negocio
+              El sistema de ventas y ERP que crece con tu negocio
             </h1>
             <p className="max-w-[34em] text-[clamp(17px,1.6vw,20px)] text-site-on-ink-muted">
               Empieza con ventas y boletas SUNAT. Suma inventario, contabilidad, tienda online y CRM cuando lo necesites, sin cambiar

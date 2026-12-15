@@ -9,9 +9,9 @@ import { ORGANIZATION, ORGANIZATION_ID } from "@/components/site/seo";
 export const dynamic = "force-dynamic";
 
 const SITE_URL = "https://createam.cloud";
-const title = "ERP para pymes en Perú con facturación SUNAT y CRM | Createam";
+const title = "Sistema de ventas y ERP con facturación SUNAT y CRM con IA | Createam";
 const description =
-  "El ERP que crece con tu negocio: empieza con ventas y boletas SUNAT y suma inventario, contabilidad, CRM, tienda online y reservas. Gratis hasta por 1 año.";
+  "Vende y emite boletas SUNAT desde el primer día, y suma inventario, contabilidad, CRM con IA para WhatsApp, tienda online y reservas. Gratis hasta por 1 año.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
