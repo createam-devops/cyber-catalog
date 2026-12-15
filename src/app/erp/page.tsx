@@ -34,7 +34,7 @@ export const dynamic = "force-dynamic";
 
 export const metadata = pageMetadata({
   path: "/erp",
-  title: "ERP en la nube para empresas pequeñas en Perú | Createam",
+  title: "Sistema ERP en la nube para empresas en Perú | Createam",
   description:
     "Sistema de ventas y ERP por módulos: punto de venta, facturación SUNAT, guías de remisión, inventario, contabilidad y CRM omnicanal. Gratis hasta por 1 año.",
 });
@@ -96,7 +96,7 @@ export default async function CyberPosPage() {
           </IconTile>
         }
         breadcrumbs={BREADCRUMBS}
-        title="ERP en la nube para empresas pequeñas"
+        title="Sistema ERP en la nube para tu empresa"
         lead="Empieza con ventas y boletas. Suma inventario, contabilidad, CRM y más cuando crezcas, sin cambiar de sistema."
         points={["De básico a completo, a tu ritmo", "Plan gratis hasta por 1 año", "Sin tarjeta y sin permanencia"]}
         actions={

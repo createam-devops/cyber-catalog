@@ -416,7 +416,7 @@ export const MODULE_PAGES: ModulePageData[] = [
     navText: "Asientos automáticos, libro diario y mayor",
     icon: BookOpen,
     meta: {
-      title: "Sistema contable en la nube para tu negocio | Createam",
+      title: "Sistema contable en la nube para empresas en Perú | Createam",
       description:
         "Contabilidad automática: cada venta, compra, cobro y movimiento de caja genera su asiento. Libro diario, mayor, impuesto del mes y Excel para tu contador.",
     },
