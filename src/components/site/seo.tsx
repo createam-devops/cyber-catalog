@@ -32,6 +32,9 @@ export const ORGANIZATION = {
     "https://www.facebook.com/createam.io/",
     "https://www.linkedin.com/company/createam-io/",
     "https://createam.cloud/",
+    "https://clutch.co/profile/createam",
+    // Perfil de empresa en Google (Maps), por su id de entidad.
+    "https://www.google.com/search?kgmid=/g/11_02f1nyd",
   ],
   contactPoint: {
     "@type": "ContactPoint",
