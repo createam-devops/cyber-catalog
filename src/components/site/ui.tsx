@@ -1,9 +1,10 @@
 import Link from "next/link";
-import type { LucideIcon } from "lucide-react";
+import { Check, type LucideIcon } from "lucide-react";
+import { OPENING_OFFER, type LandingPlan } from "@/components/landing/content";
 import SwipeRow from "@/components/landing/SwipeRow";
 import { IconTile } from "./brand";
-import ModuleAssembly from "./ModuleAssembly";
-import { ERP_ASSEMBLY, type AssemblySpec } from "./visuals";
+import IsoScene from "./iso/IsoScene";
+import type { SceneName } from "./iso/scenes";
 import { Float, HeroSky, Reveal } from "./motion";
 import { ACCENTS, type Accent } from "./theme";
 
@@ -155,7 +156,7 @@ export function PageHero({
   aside,
   breadcrumbs,
   badge,
-  visual,
+  scene = "erp",
 }: {
   accent: Accent;
   tag: string;
@@ -168,8 +169,8 @@ export function PageHero({
   breadcrumbs?: { name: string; href?: string }[];
   /** Ícono de la página (una IconTile) junto a la etiqueta */
   badge?: React.ReactNode;
-  /** Piezas de la animación modular de esta página (por defecto, las del ERP) */
-  visual?: AssemblySpec;
+  /** Objeto en 3D de esta página (por defecto, el del ERP) */
+  scene?: SceneName;
 }) {
   return (
     <section className="relative isolate overflow-hidden bg-site-ink text-white">
@@ -204,9 +205,9 @@ export function PageHero({
               {aside}
             </Float>
           ) : (
-            // La identidad en movimiento: las piezas de esta página se acoplan a su núcleo.
-            <div className="min-w-0 flex-[1_1_360px] lg:self-start">
-              <ModuleAssembly spec={visual ?? ERP_ASSEMBLY} />
+            // La identidad en movimiento: el objeto de esta página se separa en capas y se acopla.
+            <div className="min-w-0 flex-[1_1_360px]">
+              <IsoScene name={scene} className="mx-auto w-full max-w-[360px] sm:max-w-[500px]" />
             </div>
           )}
         </div>
@@ -340,30 +341,65 @@ export function CtaBand({ title, text, actions }: { title: string; text: React.R
   );
 }
 
-export interface LandingPlanCard {
-  name: string;
-  price: string;
-  highlighted?: boolean;
-  features: string[];
+/** Precio de hoy; durante la oferta de apertura, con el regular tachado. */
+export function PlanPrice({ price, regular }: Pick<LandingPlan, "price" | "regular">) {
+  const free = price === "S/ 0";
+  return (
+    <div className="flex flex-col gap-1.5">
+      <p className={`flex flex-wrap items-center gap-2 text-[15px] font-semibold text-site-text-muted ${OPENING_OFFER.active ? "min-h-[24px]" : ""}`}>
+        {regular && (
+          <>
+            <span className="sr-only">Precio regular: </span>
+            <s className="decoration-2">{regular}</s>
+            <span className="rounded-full bg-site-accent px-2.5 py-0.5 text-[12.5px] font-bold text-site-on-accent">Precio de apertura</span>
+          </>
+        )}
+      </p>
+      <p className="font-landing-display text-[42px] font-extrabold leading-none tabular-nums">
+        {price}
+      </p>
+      <p className="text-[15px] font-semibold text-site-text-muted">{free ? "sin tarjeta" : "al mes, IGV incluido"}</p>
+    </div>
+  );
 }
 
-export function PlanCard({ plan, accent, className = "" }: { plan: LandingPlanCard; accent: Accent; className?: string }) {
+export function PlanCard({
+  plan,
+  accent,
+  action,
+  className = "",
+}: {
+  plan: LandingPlan;
+  accent: Accent;
+  /** Botón propio del plan */
+  action?: { label: string; href: string; track?: string };
+  className?: string;
+}) {
   return (
     <div
-      className={`flex flex-col gap-3 rounded-[20px] bg-white p-6 transition-[box-shadow,transform] duration-300 hover:-translate-y-1 hover:shadow-[0_16px_36px_rgba(11,27,58,0.10)] motion-reduce:hover:translate-y-0 ${className} ${
+      className={`relative flex flex-col gap-4 rounded-[20px] bg-white p-6 transition-[box-shadow,transform] duration-300 hover:-translate-y-1 hover:shadow-[0_16px_36px_rgba(11,27,58,0.10)] motion-reduce:hover:translate-y-0 ${className} ${
         plan.highlighted ? `border-2 ${ACCENTS[accent].strongBorder}` : "border border-site-line"
       }`}
     >
-      <h3 className="font-landing-body text-lg font-bold">{plan.name}</h3>
-      <p className="font-landing-display text-4xl font-extrabold leading-none">
-        {plan.price}
-        {plan.price !== "S/ 0" && <span className="font-landing-body text-[15px] font-semibold text-site-text-muted"> al mes</span>}
-      </p>
-      <ul className="flex list-disc flex-col gap-1.5 pl-5 text-[15px] text-site-text-muted">
+      <div className="flex flex-col gap-1">
+        <h3 className="font-landing-body text-xl font-bold">{plan.name}</h3>
+        {plan.audience && <p className="text-[15px] leading-snug text-site-text-muted sm:min-h-[42px]">{plan.audience}</p>}
+      </div>
+      <PlanPrice {...plan} />
+      {plan.limits && <p className="rounded-xl bg-site-soft px-3.5 py-2.5 text-[14.5px] font-semibold leading-snug text-site-ink">{plan.limits}</p>}
+      <ul className="flex flex-col gap-2 text-[15px] text-site-text-muted">
         {plan.features.map((feature) => (
-          <li key={feature}>{feature}</li>
+          <li key={feature} className="flex gap-2.5">
+            <Check aria-hidden="true" size={18} strokeWidth={2.5} className="mt-[3px] flex-none text-site-ink" />
+            {feature}
+          </li>
         ))}
       </ul>
+      {action && (
+        <ButtonLink href={action.href} variant={plan.highlighted ? "solid" : "outline"} track={action.track} className="mt-auto w-full">
+          {action.label}
+        </ButtonLink>
+      )}
     </div>
   );
 }

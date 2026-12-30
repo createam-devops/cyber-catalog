@@ -43,10 +43,10 @@ import {
   Wrench,
   Zap,
 } from "lucide-react";
-import { LINKS, RESTAURANT_PLANS } from "@/components/landing/content";
+import { CUSTOM_PLAN_FROM, LINKS, RESTAURANT_PLANS, erpPrice, type LandingPlan } from "@/components/landing/content";
 import type { BrandIconName } from "../brand";
 import type { Accent } from "../theme";
-import type { Faq, FeatureItem, LandingPlanCard } from "../ui";
+import type { Faq, FeatureItem } from "../ui";
 
 // Contenido de las páginas por rubro. Cada función anunciada está verificada en
 // el código del producto (no se anuncia lo que solo está planeado). Los textos
@@ -76,7 +76,7 @@ export interface RubroData {
   featuresLead?: string;
   features: FeatureItem[];
   extra?: { title: string; lead?: string; items: FeatureItem[]; accent?: Accent };
-  plans?: { title: string; lead?: string; items: LandingPlanCard[]; footnote?: string };
+  plans?: { title: string; lead?: string; items: LandingPlan[]; footnote?: string };
   /** Páginas de módulos relacionadas (slugs de data/modules.ts) */
   modules?: string[];
   faqs: Faq[];
@@ -93,7 +93,7 @@ const RESTAURANTES: RubroData = {
   meta: {
     title: "Sistema para restaurantes con comandas y carta QR | Createam",
     description:
-      "Software para restaurantes en Perú: mesas en vivo, comandas desde el celular, carta QR, pantalla de cocina y boletas SUNAT. Desde S/ 24.90 al mes.",
+      `Software para restaurantes en Perú: mesas en vivo, comandas desde el celular, carta QR, pantalla de cocina y boletas SUNAT. Desde ${RESTAURANT_PLANS[0].price} al mes.`,
   },
   hero: {
     title: "Sistema para restaurantes",
@@ -102,7 +102,7 @@ const RESTAURANTES: RubroData = {
   },
   primaryCta: { label: "Pedir una demostración", shortLabel: "Pedir demo", href: LINKS.whatsapp, track: "restaurantes_demo" },
   secondaryCta: { label: "Ver los planes", href: "#precios", track: "restaurantes_planes" },
-  note: "Desde S/ 24.90 al mes",
+  note: `Desde ${RESTAURANT_PLANS[0].price} al mes`,
   featuresTitle: "Más mesas atendidas, menos errores",
   featuresLead: "Del pedido al comprobante, sin papelitos ni sumas a mano.",
   features: [
@@ -352,7 +352,7 @@ const BODEGAS: RubroData = {
     {
       question: "¿Cuánto cuesta?",
       answer:
-        "Empiezas con el plan gratis, hasta por un año, con punto de venta e inventario. Para emitir boletas y facturas electrónicas, el plan Emprendedor cuesta S/ 19.90 al mes.",
+        `Empiezas con el plan gratis, hasta por un año, con punto de venta e inventario. Para emitir boletas y facturas electrónicas, el plan Emprendedor cuesta ${erpPrice("Emprendedor")} al mes.`,
     },
     {
       question: "¿Funciona con mi lector de código de barras?",
@@ -410,7 +410,7 @@ const FABRICACION: RubroData = {
   },
   primaryCta: { label: "Pedir una demostración", shortLabel: "Pedir demo", href: LINKS.whatsapp, track: "fabricacion_demo" },
   secondaryCta: { label: "Ver todos los módulos", href: "/erp#modulos", track: "fabricacion_modulos" },
-  note: "Plan a tu medida, con los módulos que usa tu taller",
+  note: `Plan a tu medida desde ${CUSTOM_PLAN_FROM} al mes, con los módulos que usa tu taller`,
   featuresTitle: "Del presupuesto a la instalación, sin errores",
   featuresLead: "Para vidrierías, carpinterías de melamina, cortinas, aluminio y cualquier taller que cobra por medidas.",
   features: [

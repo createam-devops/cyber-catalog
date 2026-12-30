@@ -5,13 +5,15 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { AnimatePresence, m } from "framer-motion";
 import { ChevronDown, Menu, X } from "lucide-react";
-import { ACCENTS, type Accent } from "./theme";
+import { BrandIcon, type BrandIconName } from "./brand";
+import type { Accent } from "./theme";
 
 export interface NavItem {
   name: string;
   href: string;
   text?: string;
   accent?: Accent;
+  icon?: BrandIconName;
 }
 
 export interface SiteNavProps {
@@ -62,8 +64,12 @@ function ItemList({ items, onNavigate, withText = true }: { items: NavItem[]; on
     <ul className="flex flex-col gap-0.5">
       {items.map((item) => (
         <li key={item.href}>
-          <NavAnchor href={item.href} onClick={onNavigate} className="flex min-h-[44px] items-start gap-3 rounded-xl px-3 py-2 hover:bg-site-bg">
-            <span className={`mt-[9px] h-2 w-2 flex-none rounded-full ${ACCENTS[item.accent ?? "createam"].dot}`} />
+          <NavAnchor href={item.href} onClick={onNavigate} className={`group flex min-h-[44px] gap-3 rounded-xl px-3 py-2 transition-colors hover:bg-site-soft ${withText && item.text ? "items-start" : "items-center"}`}>
+            {item.icon && (
+              <span className="grid h-9 w-9 flex-none place-items-center rounded-[10px] bg-site-soft text-site-ink ring-1 ring-inset ring-site-soft-line transition-colors group-hover:bg-site-accent group-hover:ring-site-accent">
+                <BrandIcon name={item.icon} className="h-[18px] w-[18px]" />
+              </span>
+            )}
             <span className="flex flex-col">
               <span className="font-bold text-site-ink">{item.name}</span>
               {withText && item.text && <span className="text-sm font-medium text-site-text-faint">{item.text}</span>}
@@ -128,7 +134,35 @@ export default function SiteNav({ logo, products, modules, rubros, logins, allMo
     };
   }, [open, mobileOpen]);
 
-  const toggle = (id: MenuId) => setOpen((current) => (current === id ? null : id));
+  // Con mouse, los menús se abren al pasar el cursor y se cierran al salir, con
+  // una pausa corta para poder bajar hasta el panel. Con toque o teclado, con clic.
+  const closeTimer = useRef<ReturnType<typeof setTimeout>>();
+  const openedByHover = useRef(false);
+  const keepOpen = () => clearTimeout(closeTimer.current);
+  const hover = (id: MenuId) => ({
+    onPointerEnter: (event: React.PointerEvent) => {
+      if (event.pointerType !== "mouse") return;
+      keepOpen();
+      if (open !== id) openedByHover.current = true;
+      setOpen(id);
+    },
+    onPointerLeave: (event: React.PointerEvent) => {
+      if (event.pointerType !== "mouse") return;
+      keepOpen();
+      closeTimer.current = setTimeout(() => setOpen((current) => (current === id ? null : current)), 180);
+    },
+  });
+  useEffect(() => () => clearTimeout(closeTimer.current), []);
+
+  const toggle = (id: MenuId) => {
+    // El clic que sigue al cursor no cierra lo que el cursor acaba de abrir.
+    if (open === id && openedByHover.current) {
+      openedByHover.current = false;
+      return;
+    }
+    openedByHover.current = false;
+    setOpen((current) => (current === id ? null : id));
+  };
 
   const menuButton = (id: MenuId, label: string, extra = "") => (
     <button
@@ -136,6 +170,7 @@ export default function SiteNav({ logo, products, modules, rubros, logins, allMo
       aria-expanded={open === id}
       aria-controls={`menu-${id}`}
       onClick={() => toggle(id)}
+      {...hover(id)}
       className={`inline-flex min-h-[44px] items-center gap-1 rounded-xl px-3 text-[15px] font-semibold hover:text-site-ink ${open === id ? "text-site-ink" : ""} ${extra}`}
     >
       {label}
@@ -157,10 +192,15 @@ export default function SiteNav({ logo, products, modules, rubros, logins, allMo
           {menuButton("productos", "Productos")}
           <AnimatePresence>
           {open === "productos" && (
-            <m.div key="productos" {...PANEL_MOTION} style={CENTERED} id="menu-productos" className={`${panel} left-1/2 grid w-[760px] grid-cols-[1.1fr_1fr] gap-4`}>
+            <m.div key="productos" {...hover("productos")} {...PANEL_MOTION} style={CENTERED} id="menu-productos" className={`${panel} left-1/2 grid w-[760px] grid-cols-[1.1fr_1fr] gap-4`}>
               <div>
                 <p className={panelHeading}>Productos</p>
                 <ItemList items={products} onNavigate={closeAll} />
+                <NavAnchor href="/#empezar" onClick={closeAll} className="mt-4 block rounded-[14px] bg-site-ink p-5 text-white transition-colors hover:bg-site-ink-raise">
+                  <span className="block font-bold">¿No sabes por cuál empezar?</span>
+                  <span className="mt-1 block text-sm text-site-on-ink-muted">Elige tu caso y te decimos qué te conviene y cuánto cuesta.</span>
+                  <span className="mt-3 block font-bold text-site-accent">Ayúdame a elegir →</span>
+                </NavAnchor>
               </div>
               <div className="rounded-[14px] bg-site-bg p-2">
                 <p className={`${panelHeading} pt-1.5`}>Módulos del ERP</p>
@@ -175,7 +215,7 @@ export default function SiteNav({ logo, products, modules, rubros, logins, allMo
           {menuButton("rubros", "Rubros")}
           <AnimatePresence>
           {open === "rubros" && (
-            <m.div key="rubros" {...PANEL_MOTION} style={CENTERED} id="menu-rubros" className={`${panel} left-1/2 w-[440px]`}>
+            <m.div key="rubros" {...hover("rubros")} {...PANEL_MOTION} style={CENTERED} id="menu-rubros" className={`${panel} left-1/2 w-[440px]`}>
               <p className={panelHeading}>Soluciones por rubro</p>
               <ItemList items={rubros} onNavigate={closeAll} />
               <NavAnchor href={customPlanHref} onClick={closeAll} className={moreLink}>
@@ -205,7 +245,7 @@ export default function SiteNav({ logo, products, modules, rubros, logins, allMo
           </div>
           <AnimatePresence>
             {open === "ingresar" && (
-              <m.div key="ingresar" {...PANEL_MOTION} id="menu-ingresar" className={`${panel} right-5 w-[260px] sm:right-8 lg:right-10`}>
+              <m.div key="ingresar" {...hover("ingresar")} {...PANEL_MOTION} id="menu-ingresar" className={`${panel} right-5 w-[260px] sm:right-8 lg:right-10`}>
                 <p className={panelHeading}>Ingresar a</p>
                 <ItemList items={logins} onNavigate={closeAll} />
               </m.div>

@@ -5,7 +5,7 @@ import { MODULE_PAGES } from "./data/modules";
 import type { RubroData } from "./data/rubros";
 import { JsonLd, SITE_URL, ORGANIZATION_ID, breadcrumbJsonLd, faqJsonLd } from "./seo";
 import { ACCENTS } from "./theme";
-import { RUBRO_ASSEMBLY } from "./visuals";
+import { hasScene } from "./iso/scenes";
 import { IconTile, BrandIcon } from "./brand";
 import {
   ButtonLink,
@@ -74,7 +74,7 @@ export default function RubroPage({ rubro }: { rubro: RubroData }) {
             )}
           </>
         }
-        visual={RUBRO_ASSEMBLY[rubro.slug]}
+        scene={hasScene(rubro.slug) ? rubro.slug : "erp"}
       />
 
       <section className={`${container} ${sectionY} flex flex-col gap-9`}>

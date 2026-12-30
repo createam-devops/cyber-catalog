@@ -5,7 +5,7 @@ import SiteShell from "./SiteShell";
 import { MODULE_PAGES, type ModulePageData } from "./data/modules";
 import { RUBROS } from "./data/rubros";
 import { IconTile } from "./brand";
-import { MODULE_ASSEMBLY } from "./visuals";
+import { hasScene } from "./iso/scenes";
 import { JsonLd, ORGANIZATION_ID, SITE_URL, breadcrumbJsonLd, faqJsonLd } from "./seo";
 import { ButtonLink, CtaBand, FaqSection, FeatureCards, PageHero, ScreenFrame, SectionHeading, Steps, container, muted, sectionY } from "./ui";
 
@@ -55,7 +55,7 @@ export default function ModulePage({ module: m }: { module: ModulePageData }) {
             </ButtonLink>
           </>
         }
-        visual={MODULE_ASSEMBLY[m.slug]}
+        scene={hasScene(m.slug) ? m.slug : "erp"}
       />
 
       <section className={`${container} ${sectionY} flex flex-col gap-9`}>

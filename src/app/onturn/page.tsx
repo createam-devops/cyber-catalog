@@ -20,7 +20,6 @@ import {
 } from "lucide-react";
 import { LINKS } from "@/components/landing/content";
 import SiteShell from "@/components/site/SiteShell";
-import { ONTURN_ASSEMBLY } from "@/components/site/visuals";
 import { IconTile, BrandIcon } from "@/components/site/brand";
 import { JsonLd, ORGANIZATION_ID, SITE_URL, breadcrumbJsonLd, faqJsonLd, pageMetadata } from "@/components/site/seo";
 import {
@@ -146,7 +145,7 @@ export default function OnTurnPage() {
             </ButtonLink>
           </>
         }
-        visual={ONTURN_ASSEMBLY}
+        scene="onturn"
       />
 
       <section id="funciones" className={`${container} ${sectionY} flex flex-col gap-9`}>

@@ -4,10 +4,10 @@ import { Bot, CalendarCheck, Camera, Handshake, MessagesSquare, Plug, Store } fr
 import SwipeRow from "@/components/landing/SwipeRow";
 import { CYBERPOS_PLANS, FAQS as HOME_FAQS, LINKS } from "@/components/landing/content";
 import { getShowcase } from "@/components/landing/showcase";
+import CustomPlanBanner from "@/components/site/CustomPlanBanner";
 import ModuleCatalog from "@/components/site/ModuleCatalog";
 import ProductShowcase from "@/components/site/ProductShowcase";
 import SiteShell from "@/components/site/SiteShell";
-import { ERP_ASSEMBLY } from "@/components/site/visuals";
 import { IconTile, BrandIcon } from "@/components/site/brand";
 import { MODULE_PAGES } from "@/components/site/data/modules";
 import { RUBROS } from "@/components/site/data/rubros";
@@ -109,7 +109,7 @@ export default async function CyberPosPage() {
             </ButtonLink>
           </>
         }
-        visual={ERP_ASSEMBLY}
+        scene="erp"
       />
 
       <section className={`${container} ${sectionY} flex flex-col gap-9`}>
@@ -164,14 +164,7 @@ export default async function CyberPosPage() {
             { icon: Camera, title: "Medidas desde fotos y planos", text: "La IA propone las medidas de una foto o un plano para cotizar más rápido.", href: "/fabricacion-a-medida" },
           ]}
         />
-        <div className="flex flex-wrap items-center gap-x-8 gap-y-3.5 rounded-[18px] border border-site-soft-line bg-site-soft px-6 py-[22px]">
-          <p className="min-w-0 flex-[1_1_420px] text-site-text-muted">
-            <strong className="text-site-ink">Plan a tu medida.</strong> Cuéntanos cómo trabaja tu negocio y te proponemos los módulos y el precio.
-          </p>
-          <ButtonLink href={LINKS.whatsapp} accent="cyberpos" track="whatsapp_plan_a_medida" className="min-h-[48px]">
-            Armar mi plan
-          </ButtonLink>
-        </div>
+        <CustomPlanBanner />
       </section>
 
       <section className="border-y border-site-line bg-white">

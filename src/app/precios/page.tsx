@@ -1,27 +1,29 @@
 import Link from "next/link";
 import SwipeRow from "@/components/landing/SwipeRow";
-import { CYBERPOS_PLANS, FAQS as HOME_FAQS, LINKS, RESTAURANT_PLANS } from "@/components/landing/content";
+import { CATALOG_PLANS, CYBERPOS_PLANS, FAQS as HOME_FAQS, LINKS, MARKET_REFERENCE, OPENING_OFFER, PLAN_COMPARISON, RESTAURANT_PLANS, erpPrice, type LandingPlan } from "@/components/landing/content";
 import SiteShell from "@/components/site/SiteShell";
+import CustomPlanBanner from "@/components/site/CustomPlanBanner";
+import IsoScene from "@/components/site/iso/IsoScene";
 import { HeroSky } from "@/components/site/motion";
 import { JsonLd, breadcrumbJsonLd, faqJsonLd, pageMetadata } from "@/components/site/seo";
 import { ButtonLink, FaqSection, PlanCard, SectionHeading, container, muted, sectionY, swipeItem } from "@/components/site/ui";
-import { PLANS, getYearlyDiscount } from "@/lib/plans";
+import { Check, Minus } from "lucide-react";
+import { PLANS } from "@/lib/plans";
 
 export const metadata = pageMetadata({
   path: "/precios",
   title: "Precios del ERP, Catálogo Digital y OnTurn en soles | Createam",
   description:
-    "Planes en soles y sin permanencia: ERP con facturación SUNAT desde S/ 19.90 al mes o gratis hasta por 1 año, tienda online por WhatsApp y reservas gratis.",
+    `Planes en soles y sin permanencia: ERP con facturación SUNAT desde ${erpPrice("Emprendedor")} al mes o gratis hasta por 1 año, tienda online por WhatsApp y reservas gratis.`,
 });
 
 const BREADCRUMBS = [{ name: "Inicio", href: "/" }, { name: "Precios" }];
 
 // Las preguntas de precios de la portada, más las propias de esta página.
 const PRICE_FAQS = HOME_FAQS.filter((f) =>
-  ["¿Cobran comisión por mis ventas?", "¿Qué pasa cuando termina el periodo gratis?", "¿Cómo se paga?", "¿Puedo tener un plan del ERP a mi medida?"].includes(f.question),
+  ["¿Cuánto cuesta un sistema de ventas con facturación electrónica en Perú?", "¿Hasta cuándo dura el precio de apertura?", "¿Pueden ir a mi local a instalarlo y capacitarnos?", "¿Hay algún costo que no esté en la página?", "¿Cobran comisión por mis ventas?", "¿Qué pasa cuando termina el periodo gratis?", "¿Cómo se paga?", "¿Puedo tener un plan del ERP a mi medida?"].includes(f.question),
 );
 
-const perMonth = (yearlyPrice: number) => (yearlyPrice / 12).toFixed(2);
 const card = "rounded-[18px] border border-site-line bg-white p-6";
 const priceBig = "font-landing-display text-4xl font-extrabold leading-none";
 
@@ -38,10 +40,121 @@ function ProductHeading({ title, href, note, color }: { title: string; href: str
   );
 }
 
+/** Compara los planes del ERP. En celular la tabla se desliza de lado dentro de su marco. */
+function PlanTable() {
+  return (
+    <details className="group rounded-[20px] border border-site-line bg-white">
+      <summary className="flex min-h-[60px] cursor-pointer list-none items-center justify-between gap-4 px-6 text-lg font-bold [&::-webkit-details-marker]:hidden">
+        Compara los planes en detalle
+        <span aria-hidden="true" className="text-2xl font-normal transition-transform group-open:rotate-45">
+          +
+        </span>
+      </summary>
+      <div className="overflow-x-auto border-t border-site-line">
+        <table className="w-full min-w-[680px] text-left text-[15px]">
+          <thead>
+            <tr>
+              <th className="px-6 py-3.5 font-semibold text-site-text-muted">Qué incluye</th>
+              {CYBERPOS_PLANS.map((plan) => (
+                <th key={plan.name} className={`px-4 py-3.5 font-bold ${plan.highlighted ? "bg-site-soft" : ""}`}>
+                  {plan.name}
+                </th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            {PLAN_COMPARISON.map((row) => (
+              <tr key={row.label} className="border-t border-site-line">
+                <th className="px-6 py-3 font-medium">{row.label}</th>
+                {row.values.map((value, i) => (
+                  <td key={CYBERPOS_PLANS[i].name} className={`px-4 py-3 ${CYBERPOS_PLANS[i].highlighted ? "bg-site-soft font-semibold" : "text-site-text-muted"}`}>
+                    {value === true ? (
+                      <Check size={19} strokeWidth={2.5} aria-label="Incluido" className="text-site-ink" />
+                    ) : value === false ? (
+                      <Minus size={18} aria-label="No incluido" className="text-site-text-faint" />
+                    ) : (
+                      value
+                    )}
+                  </td>
+                ))}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </details>
+  );
+}
+
+/** Las condiciones de la oferta, completas y a la vista, y la referencia de mercado. */
+function OpeningOffer() {
+  return (
+    <section id="apertura" className="grid gap-x-12 gap-y-8 rounded-[24px] bg-site-ink p-7 text-white sm:p-10 lg:grid-cols-[1fr_1.1fr]">
+      <div className="flex flex-col gap-3">
+        <h2 className="font-landing-display text-[clamp(24px,2.8vw,34px)] font-extrabold leading-[1.12] text-site-on-ink">Así funciona el precio de apertura</h2>
+        <ul className="flex flex-col gap-2.5 text-site-on-ink-muted">
+          {[
+            `Es para los primeros ${OPENING_OFFER.slots} negocios que contraten o hasta el ${OPENING_OFFER.until}, lo que ocurra primero.`,
+            `Si entras ahora, mantienes tu precio ${OPENING_OFFER.keepMonths} meses.`,
+            "Después pagas el precio regular, que ya ves en cada plan. Te avisamos antes.",
+            "Todos los precios incluyen IGV y no cobramos instalación.",
+            "¿Quieres que vayamos a tu local a instalar y capacitar? Es opcional y se cotiza según tu localidad o la tarifa del aliado que te atienda.",
+          ].map((item) => (
+            <li key={item} className="flex gap-3">
+              <Check aria-hidden="true" size={19} strokeWidth={2.75} className="mt-1 flex-none text-site-accent" />
+              {item}
+            </li>
+          ))}
+        </ul>
+      </div>
+      <div className="flex min-w-0 flex-col gap-3">
+        <h3 className="font-landing-body text-lg font-bold">¿Y cuánto cuesta en el mercado?</h3>
+        <table className="w-full text-left text-[15px]">
+          <thead className="text-sm text-site-on-ink-muted">
+            <tr>
+              <th className="pb-2 pr-3 font-semibold">Precio al mes</th>
+              <th className="pb-2 pr-3 font-semibold">Otros sistemas</th>
+              <th className="pb-2 font-semibold">ERP de Createam</th>
+            </tr>
+          </thead>
+          <tbody>
+            {MARKET_REFERENCE.rows.map((row) => (
+              <tr key={row.plan} className="border-t border-site-ink-line align-baseline">
+                <th className="py-3 pr-3 font-medium">{row.level}</th>
+                <td className="whitespace-nowrap py-3 pr-3 text-site-on-ink-muted">{row.market}</td>
+                <td className="whitespace-nowrap py-3 text-lg font-bold text-site-accent">{CYBERPOS_PLANS.find((p) => p.name === row.plan)?.price}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+        <p className="text-sm text-site-on-ink-muted">
+          Precios con IGV que publicaban en su web {MARKET_REFERENCE.vendors} sistemas de venta con facturación electrónica en Perú, al {MARKET_REFERENCE.date}. Cada plan incluye cantidades distintas.
+        </p>
+      </div>
+    </section>
+  );
+}
+
 export default function PreciosPage() {
   const starter = PLANS.starter;
   const pro = PLANS.pro;
-  const maxYearlyDiscount = Math.max(getYearlyDiscount("starter"), getYearlyDiscount("pro"));
+  const catalogPlans: (LandingPlan & { yearly: string })[] = [
+    {
+      name: starter.name,
+      ...CATALOG_PLANS.starter,
+      audience: "Para vender por redes con tu propia página",
+      limits: `Hasta ${starter.limits.products} productos y ${starter.limits.categories} categorías`,
+      features: ["Pedidos por WhatsApp", "Dirección tunegocio.createam.cloud", `${starter.limits.heroSlides} banner de portada`],
+    },
+    {
+      name: pro.name,
+      ...CATALOG_PLANS.pro,
+      audience: "Para una tienda completa con tu marca",
+      limits: "Productos y categorías ilimitados",
+      highlighted: true,
+      features: ["Todo lo de Starter", "Tu propio dominio", "Control de stock", "Redes sociales, SEO y estadísticas", `Hasta ${pro.limits.heroSlides} banners de portada`],
+    },
+  ];
 
   return (
     <SiteShell>
@@ -49,11 +162,14 @@ export default function PreciosPage() {
 
       <section className="relative isolate overflow-hidden bg-site-ink text-white">
         <HeroSky />
-        <div className={`${container} relative flex flex-col gap-4 py-12 sm:py-16`}>
+        <div className={`${container} relative flex flex-wrap items-center gap-x-14 gap-y-6 py-10 sm:py-14`}>
+          <div className="flex min-w-0 flex-[1_1_440px] flex-col gap-4">
           <h1 className="font-landing-display text-[clamp(36px,5vw,60px)] font-bold leading-[1.04] tracking-[-0.01em] text-site-on-ink">Precios del ERP, Catálogo Digital y OnTurn</h1>
           <p className="max-w-[40em] text-[clamp(17px,1.6vw,20px)] text-site-on-ink-muted">
-            En soles, sin permanencia y con plan gratis para empezar. Cambias de plan cuando quieras.
+            En soles, con IGV incluido y sin permanencia. Empiezas gratis y cambias de plan cuando quieras.
           </p>
+          </div>
+          <IsoScene name="precios" className="mx-auto w-full max-w-[250px] flex-none sm:max-w-[340px]" />
         </div>
       </section>
 
@@ -63,18 +179,20 @@ export default function PreciosPage() {
           <p className="text-sm text-site-text-faint md:hidden">Desliza para ver más</p>
           <SwipeRow label="Planes del ERP" className="md:flex-wrap md:gap-4">
             {CYBERPOS_PLANS.map((plan) => (
-              <PlanCard key={plan.name} plan={plan} accent="cyberpos" className={`${swipeItem} md:flex-[1_1_230px]`} />
+              <PlanCard
+                key={plan.name}
+                plan={plan}
+                accent="cyberpos"
+                action={{ label: plan.price === "S/ 0" ? "Crear cuenta gratis" : `Empezar con ${plan.name}`, href: LINKS.cyberposRegister, track: `precios_${plan.name.toLowerCase()}` }}
+                className={`${swipeItem} md:flex-[1_1_230px]`}
+              />
             ))}
           </SwipeRow>
-          <div className="flex flex-wrap gap-3">
-            <ButtonLink href={LINKS.cyberposRegister} accent="cyberpos" track="precios_cyberpos_registro">
-              Crear cuenta gratis
-            </ButtonLink>
-            <ButtonLink href="/erp#modulos" variant="outline">
-              Ver todos los módulos
-            </ButtonLink>
-          </div>
+          <CustomPlanBanner id="a-tu-medida" className="mt-3" />
+          <PlanTable />
         </section>
+
+        {OPENING_OFFER.active && <OpeningOffer />}
 
         <section id="restaurantes" className="flex flex-col gap-4">
           <ProductHeading title="ERP para restaurantes" href="/restaurantes" note="Salón, comandas, cocina y caja" color="text-site-ink" />
@@ -92,71 +210,25 @@ export default function PreciosPage() {
           </p>
         </section>
 
-        <section id="a-tu-medida" className="flex flex-wrap items-center gap-x-8 gap-y-3.5 rounded-[18px] border border-site-soft-line bg-site-soft px-6 py-[22px]">
-          <div className="min-w-0 flex-[1_1_420px]">
-            <h2 className="font-landing-body text-xl font-bold text-site-ink">Plan a tu medida</h2>
-            <p className="mt-1 text-[15px] text-site-text-muted">
-              ¿Vendes productos y servicios, fabricas a medida o quieres sumar inteligencia artificial? Armamos un plan del ERP solo con los módulos que usa tu negocio.
-            </p>
-          </div>
-          <ButtonLink href={LINKS.whatsapp} accent="cyberpos" track="whatsapp_plan_a_medida" className="min-h-[48px]">
-            Armar mi plan
-          </ButtonLink>
-        </section>
-
         <section id="catalogo" className="flex flex-col gap-4">
           <ProductHeading
             title="Catálogo Digital"
             href="/catalogo-digital"
-            note={`Pruébalo gratis · Ahorra hasta ${maxYearlyDiscount}% pagando el año`}
+            note="Pruébalo gratis · Sin comisión por venta"
             color="text-site-ink"
           />
           <SwipeRow label="Planes de Catálogo Digital" className="md:grid md:grid-cols-2 md:gap-4">
-            <div className={`${card} ${swipeItem} flex flex-col gap-3`}>
-              <h3 className="font-landing-body text-lg font-bold">{starter.name}</h3>
-              <div>
-                <p className={priceBig}>
-                  S/ {perMonth(starter.yearlyPrice)}
-                  <span className="font-landing-body text-[15px] font-semibold text-site-text-muted"> al mes, pagando el año</span>
-                </p>
-                <p className="mt-1.5 text-sm text-site-text-muted">
-                  S/ {starter.yearlyPrice.toFixed(2)} al año · o S/ {starter.monthlyPrice.toFixed(2)} mes a mes
-                </p>
+            {catalogPlans.map((plan) => (
+              <div key={plan.name} className={`${swipeItem} flex flex-col`}>
+                <PlanCard
+                  plan={{ ...plan, features: [...plan.features, `Pagando el año: ${plan.yearly} (te ahorras 2 meses)`] }}
+                  accent="catalogo"
+                  action={{ label: "Pruébalo gratis", href: LINKS.catalogRegister, track: `precios_catalogo_${plan.name.toLowerCase()}` }}
+                  className="flex-1"
+                />
               </div>
-              <ul className="flex list-disc flex-col gap-1.5 pl-5 text-[15px] text-site-text-muted">
-                <li>
-                  Hasta {starter.limits.products} productos y {starter.limits.categories} categorías
-                </li>
-                <li>{starter.limits.heroSlides} banner de portada</li>
-                <li>Dirección tunegocio.createam.cloud</li>
-                <li>Pedidos por WhatsApp</li>
-              </ul>
-            </div>
-            <div className={`${swipeItem} flex flex-col gap-3 rounded-[18px] border-2 border-site-ink bg-white p-6`}>
-              <h3 className="font-landing-body text-lg font-bold">{pro.name}</h3>
-              <div>
-                <p className={priceBig}>
-                  S/ {perMonth(pro.yearlyPrice)}
-                  <span className="font-landing-body text-[15px] font-semibold text-site-text-muted"> al mes, pagando el año</span>
-                </p>
-                <p className="mt-1.5 text-sm text-site-text-muted">
-                  S/ {pro.yearlyPrice.toFixed(2)} al año · o S/ {pro.monthlyPrice.toFixed(2)} mes a mes
-                </p>
-              </div>
-              <ul className="flex list-disc flex-col gap-1.5 pl-5 text-[15px] text-site-text-muted">
-                <li>Productos y categorías ilimitados</li>
-                <li>Tu propio dominio</li>
-                <li>Control de stock</li>
-                <li>Redes sociales, SEO y estadísticas</li>
-                <li>Hasta {pro.limits.heroSlides} banners de portada</li>
-              </ul>
-            </div>
+            ))}
           </SwipeRow>
-          <div className="flex flex-wrap gap-3">
-            <ButtonLink href={LINKS.catalogRegister} accent="catalogo" track="precios_catalogo_registro">
-              Pruébalo gratis
-            </ButtonLink>
-          </div>
         </section>
 
         <section id="onturn" className="flex flex-col gap-4">

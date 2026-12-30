@@ -1,5 +1,5 @@
 import { PLANS } from '@/lib/plans';
-import { CATALOG_GROWTH, CONTACT, CYBERPOS_PLANS, FAQS, LINKS, RESTAURANT_PLANS } from '@/components/landing/content';
+import { CATALOG_GROWTH, CATALOG_PLANS, CONTACT, CUSTOM_PLAN_FROM, CYBERPOS_PLANS, FAQS, LINKS, OPENING_OFFER, PLAN_ADDONS, RESTAURANT_PLANS } from '@/components/landing/content';
 import { MODULE_GROUPS, MODULE_PAGES } from '@/components/site/data/modules';
 import { RUBROS } from '@/components/site/data/rubros';
 
@@ -8,12 +8,18 @@ import { RUBROS } from '@/components/site/data/rubros';
 export const dynamic = 'force-static';
 
 const SITE_URL = 'https://createam.cloud';
-const money = (n: number) => `S/ ${n.toFixed(2)}`;
+
+function monthly({ price, regular }: { price: string; regular?: string }): string {
+  return `${price} al mes con IGV${regular ? `, precio de apertura (${regular} después)` : ''}`;
+}
 
 function buildLlmsTxt(): string {
   const { starter, pro } = PLANS;
+  const opening = OPENING_OFFER.active
+    ? `Precio de apertura para los primeros ${OPENING_OFFER.slots} negocios o hasta el ${OPENING_OFFER.until}, lo que ocurra primero; se mantiene ${OPENING_OFFER.keepMonths} meses. `
+    : '';
   const cyberposPlans = [...CYBERPOS_PLANS, ...RESTAURANT_PLANS]
-    .map((plan) => `- ${plan.name}: ${plan.price === 'S/ 0' ? 'gratis hasta por 1 año' : `${plan.price} al mes`}. ${plan.features.join('; ')}.`)
+    .map((plan) => `- ${plan.name}: ${plan.price === 'S/ 0' ? 'gratis hasta por 1 año' : monthly(plan)}. ${plan.limits ? `${plan.limits}; ` : ''}${plan.features.join('; ')}.`)
     .join('\n');
   const faqs = FAQS.map((faq) => `- ${faq.question} ${faq.answer}`).join('\n');
   const growth = CATALOG_GROWTH.map((m) => `- ${m.title}: ${m.text}`).join('\n');
@@ -56,14 +62,15 @@ Al registrarse en ${SITE_URL}/catalogo-digital, el negocio recibe su cuenta del 
 
 ## Precios
 
-Todos los precios están en ${SITE_URL}/precios.
+Todos los precios están en ${SITE_URL}/precios. Incluyen IGV. ${opening}No se cobra instalación; la instalación y capacitación presencial es opcional y se cotiza según la localidad o la tarifa del aliado que atiende.
 
 Catálogo Digital (prueba gratis; se paga desde el ERP):
-- ${starter.name}: ${money(starter.monthlyPrice)} al mes, o ${money(starter.yearlyPrice)} al año (${money(starter.yearlyPrice / 12)} al mes). Hasta ${starter.limits.products} productos y ${starter.limits.categories} categorías.
-- ${pro.name}: ${money(pro.monthlyPrice)} al mes, o ${money(pro.yearlyPrice)} al año (${money(pro.yearlyPrice / 12)} al mes). Productos ilimitados, dominio propio, control de stock, SEO y estadísticas.
+- ${starter.name}: ${monthly(CATALOG_PLANS.starter)}, o ${CATALOG_PLANS.starter.yearly} al año. Hasta ${starter.limits.products} productos y ${starter.limits.categories} categorías.
+- ${pro.name}: ${monthly(CATALOG_PLANS.pro)}, o ${CATALOG_PLANS.pro.yearly} al año. Productos ilimitados, dominio propio, control de stock, SEO y estadísticas.
 
-ERP (también hay planes a medida):
+ERP:
 ${cyberposPlans}
+- Plan a medida: desde ${CUSTOM_PLAN_FROM} al mes con IGV, según lo que se agregue: ${PLAN_ADDONS.join(', ')}. Se arma en ${SITE_URL}/precios#a-tu-medida.
 
 OnTurn: gratis hasta por 1 año; después, comisión por reserva.
 
