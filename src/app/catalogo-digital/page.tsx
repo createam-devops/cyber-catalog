@@ -56,7 +56,7 @@ const FAQS = [
   {
     question: "¿Puedo emitir boletas y facturas?",
     answer:
-      "Sí, activando la facturación electrónica en tu plan del ERP: boletas, facturas, notas y guías de remisión enviadas directo a SUNAT, con los mismos productos de tu tienda.",
+      "Sí, activando la facturación electrónica en tu plan del ERP: boletas, facturas y notas enviadas directo a SUNAT, con los mismos productos de tu tienda. Las guías de remisión se agregan como adicional.",
   },
   {
     question: "¿Puedo usar mi propio dominio?",

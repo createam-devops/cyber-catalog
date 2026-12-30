@@ -340,7 +340,7 @@ export const MODULE_PAGES: ModulePageData[] = [
       lead: "Despacha en regla en minutos, sin volver a escribir los datos de tu transporte.",
       points: ["Aceptada por SUNAT antes de salir", "Transportistas guardados", "Traslados entre almacenes"],
     },
-    planNote: "Desde el plan Mype",
+    planNote: "Se agrega a tu plan del ERP como adicional",
     featuresTitle: "Tu mercadería sale en regla",
     features: [
       { icon: Truck, title: "Guía de remisión electrónica", text: "La emites desde el ERP y sigues su estado en SUNAT hasta que queda aceptada." },
@@ -355,9 +355,9 @@ export const MODULE_PAGES: ModulePageData[] = [
       { question: "¿Qué es la guía de remisión electrónica?", answer: "Es el documento que SUNAT exige para trasladar mercadería. Se emite antes de que empiece el traslado y viaja con la carga." },
       { question: "¿Puedo usarla para mover mercadería entre mis almacenes?", answer: "Sí. El ERP registra el traslado entre tus almacenes y emite su guía." },
       { question: "¿Cómo recibe el transportista la guía?", answer: "Con un enlace al PDF y al XML que puedes enviar por WhatsApp o correo." },
-      { question: "¿Desde qué plan?", answer: `Las guías de remisión vienen desde el plan Mype, a ${erpPrice("Mype")} al mes.` },
+      { question: "¿En qué plan vienen las guías?", answer: "Se agregan a tu plan del ERP como adicional. Nos dices cuántas emites al mes y te damos el precio exacto antes de pagar." },
     ],
-    closing: { title: "Despacha hoy con tu guía electrónica", text: "Crea tu cuenta y emite tu primera guía de remisión." },
+    closing: { title: "Despacha hoy con tu guía electrónica", text: "Agrega las guías a tu plan y emite la primera desde el ERP." },
   },
   {
     slug: "inventario",

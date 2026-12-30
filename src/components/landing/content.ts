@@ -89,7 +89,7 @@ export const CYBERPOS_PLANS: LandingPlan[] = [
     audience: 'Para un negocio con equipo',
     limits: '2,000 comprobantes al mes · 3 usuarios · 5 cajas',
     highlighted: true,
-    features: ['Todo lo de Emprendedor', 'Compras, proveedores y finanzas', 'Guías de remisión y contabilidad', 'Reportes avanzados', '2 almacenes'],
+    features: ['Todo lo de Emprendedor', 'Compras, proveedores y finanzas', 'Contabilidad', 'Reportes avanzados', '2 almacenes'],
   },
   {
     name: 'Empresarial',
@@ -108,9 +108,10 @@ export const PLAN_COMPARISON: { label: string; values: (string | boolean)[] }[] 
   { label: 'Cajas', values: ['1', '1', '5', '20'] },
   { label: 'Almacenes', values: ['Inventario simple', '1', '2', '10'] },
   { label: 'Compras, proveedores y finanzas', values: [false, false, true, true] },
-  { label: 'Guías de remisión y contabilidad', values: [false, false, true, true] },
+  { label: 'Contabilidad', values: [false, false, true, true] },
   { label: 'Órdenes de servicio y garantías', values: [false, false, false, true] },
   { label: 'Acceso por API', values: [false, false, false, true] },
+  { label: 'Guías de remisión', values: [false, 'Adicional', 'Adicional', 'Adicional'] },
   { label: 'CRM, proyectos y fabricación a medida', values: [false, 'Adicional', 'Adicional', 'Adicional'] },
 ];
 
@@ -122,6 +123,7 @@ export const PLAN_ADDONS = [
   'Gestión de proyectos',
   'Gestión de compras',
   'Cotizaciones',
+  'Guías de remisión',
   'CRM con WhatsApp e Instagram',
   'Fabricación a medida',
   'Inteligencia artificial',
@@ -195,7 +197,7 @@ export const FAQS: { question: string; answer: string }[] = [
   {
     question: '¿El ERP emite comprobantes electrónicos?',
     answer:
-      'Sí. Emite boletas, facturas, notas de crédito y débito y guías de remisión, y las envía directamente a SUNAT con el certificado digital de tu negocio. La facturación electrónica está incluida desde el plan Emprendedor.',
+      'Sí. Emite boletas, facturas, notas de crédito y débito y guías de remisión, y las envía directamente a SUNAT con el certificado digital de tu negocio. La facturación electrónica está incluida desde el plan Emprendedor; las guías de remisión se agregan como adicional.',
   },
   {
     question: '¿Cobran comisión por mis ventas?',
@@ -218,7 +220,7 @@ export const FAQS: { question: string; answer: string }[] = [
   },
   {
     question: '¿Puedo tener un plan del ERP a mi medida?',
-    answer: `Sí, desde ${CUSTOM_PLAN_FROM} al mes. Partes de un plan y agregas lo que te falta: gestión de proyectos, compras, cotizaciones, CRM con WhatsApp e Instagram, fabricación a medida, inteligencia artificial, más usuarios o más almacenes. Nos dices qué necesitas y te damos el precio exacto antes de pagar.`,
+    answer: `Sí, desde ${CUSTOM_PLAN_FROM} al mes. Partes de un plan y agregas lo que te falta: gestión de proyectos, compras, cotizaciones, guías de remisión, CRM con WhatsApp e Instagram, fabricación a medida, inteligencia artificial, más usuarios o más almacenes. Nos dices qué necesitas y te damos el precio exacto antes de pagar.`,
   },
   ...(OPENING_OFFER.active
     ? [
