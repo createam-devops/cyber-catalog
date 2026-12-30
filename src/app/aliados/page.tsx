@@ -1,7 +1,6 @@
 import { BadgePercent, Calculator, CalendarClock, Handshake, Megaphone, Printer, ShieldCheck, Users, Wallet, Wrench } from "lucide-react";
 import { LINKS } from "@/components/landing/content";
 import SiteShell from "@/components/site/SiteShell";
-import { ALLY_ASSEMBLY } from "@/components/site/visuals";
 import { IconTile, BrandIcon } from "@/components/site/brand";
 import { getAllyTerms, type AllyTermsParams } from "@/components/site/erp-public";
 import { JsonLd, breadcrumbJsonLd, faqJsonLd, pageMetadata } from "@/components/site/seo";
@@ -182,7 +181,7 @@ export default async function AliadosPage() {
           </>
         }
         note={closed ? "El programa todavía no recibe solicitudes: abre pronto." : undefined}
-        visual={ALLY_ASSEMBLY}
+        scene="aliados"
       />
 
       <section className={`${container} ${sectionY} flex flex-col gap-9`}>

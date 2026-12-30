@@ -2,8 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { PLANS } from "@/lib/plans";
-import { LINKS } from "./content";
+import { CATALOG_PLANS, CUSTOM_PLAN_FROM, LINKS, OPENING_OFFER, RESTAURANT_PLANS, erpPrice } from "./content";
 import { useEdgeFade } from "@/lib/use-edge-fade";
 import { FadeSwap } from "@/components/site/motion";
 import { trackEvent } from "@/lib/analytics";
@@ -21,8 +20,6 @@ interface Need {
   more: { label: string; href: string };
 }
 
-const starterYearlyPerMonth = (PLANS.starter.yearlyPrice / 12).toFixed(2);
-
 const NEEDS: Need[] = [
   {
     id: "redes",
@@ -31,8 +28,8 @@ const NEEDS: Need[] = [
     tagClass: "bg-site-soft text-site-ink",
     title: "Una tienda propia que cierra la venta por WhatsApp",
     text: "Tu cliente llega desde Instagram, TikTok o Facebook, arma su pedido y te lo envía por WhatsApp listo para cobrar. Sin comisión por venta.",
-    price: `Desde S/ ${starterYearlyPerMonth} al mes`,
-    priceNote: "Pagando el año · Pruébalo gratis",
+    price: `Desde ${CATALOG_PLANS.starter.price} al mes`,
+    priceNote: OPENING_OFFER.active ? "Precio de apertura · Pruébalo gratis" : "Pruébalo gratis",
     cta: { label: "Crear mi tienda", href: LINKS.catalogRegister },
     more: { label: "Ver cómo funciona", href: "/catalogo-digital" },
   },
@@ -44,7 +41,7 @@ const NEEDS: Need[] = [
     title: "Ventas, caja, inventario y comprobantes SUNAT en un solo sistema",
     text: "Empiezas con el plan gratis y activas más módulos cuando tu negocio los necesita: compras, almacenes, servicios o producción.",
     price: "Gratis hasta por 1 año",
-    priceNote: "Planes de pago desde S/ 19.90 al mes",
+    priceNote: `Planes de pago desde ${erpPrice("Emprendedor")} al mes`,
     cta: { label: "Crear cuenta gratis", href: LINKS.cyberposRegister },
     more: { label: "Ver la solución para bodegas", href: "/bodegas-y-minimarkets" },
   },
@@ -55,8 +52,8 @@ const NEEDS: Need[] = [
     tagClass: "bg-site-soft text-site-ink",
     title: "Del salón a la cocina sin papelitos",
     text: "El plan Restaurante cubre mesas, comandas impresas en cocina, caja y comprobantes. El plan Restaurante Inteligente cambia el papel por pantallas: una en la cocina y una en cada mesa.",
-    price: "Desde S/ 24.90 al mes",
-    priceNote: "Restaurante Inteligente: S/ 49.90 al mes",
+    price: `Desde ${RESTAURANT_PLANS[0].price} al mes`,
+    priceNote: `Restaurante Inteligente: ${RESTAURANT_PLANS[1].price} al mes`,
     cta: { label: "Pedir una demostración", href: LINKS.whatsapp },
     more: { label: "Ver la solución para restaurantes", href: "/restaurantes" },
   },
@@ -79,8 +76,8 @@ const NEEDS: Need[] = [
     tagClass: "bg-site-soft text-site-ink",
     title: "Cotiza por medidas y corta con menos desperdicio",
     text: "Para vidrierías, carpinterías de melamina y talleres: el precio sale solo con las medidas de cada pedido y el optimizador de corte calcula cuántas planchas y perfiles necesitas.",
-    price: "Plan a tu medida",
-    priceNote: "Con los módulos que usa tu taller",
+    price: `Desde ${CUSTOM_PLAN_FROM} al mes`,
+    priceNote: "Plan a tu medida, con los módulos que usa tu taller",
     cta: { label: "Pedir una demostración", href: LINKS.whatsapp },
     more: { label: "Ver la solución para fabricación", href: "/fabricacion-a-medida" },
   },

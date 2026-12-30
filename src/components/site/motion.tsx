@@ -115,6 +115,15 @@ export function HeroSky() {
             "radial-gradient(55% 70% at 88% 12%, color-mix(in srgb, var(--c-on-ink) 22%, transparent), transparent 70%), radial-gradient(45% 60% at 0% 100%, color-mix(in srgb, var(--c-ink-raise) 95%, transparent), transparent 75%)",
         }}
       />
+      {/* Papel isométrico: el plano donde se arman las piezas en 3D */}
+      <svg className="absolute inset-0 h-full w-full opacity-[0.16] [mask-image:radial-gradient(70%_90%_at_78%_50%,#000,transparent)]">
+        <defs>
+          <pattern id="site-iso-grid" width="69.28" height="40" patternUnits="userSpaceOnUse">
+            <path d="M0 0 69.28 40M69.28 0 0 40" fill="none" stroke="var(--c-on-ink)" strokeWidth="0.8" />
+          </pattern>
+        </defs>
+        <rect width="100%" height="100%" fill="url(#site-iso-grid)" />
+      </svg>
     </div>
   );
 }

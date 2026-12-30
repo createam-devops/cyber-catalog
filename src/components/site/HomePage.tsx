@@ -1,16 +1,16 @@
 import Link from "next/link";
 import NeedSelector from "@/components/landing/NeedSelector";
 import SwipeRow from "@/components/landing/SwipeRow";
-import { FAQS, LINKS } from "@/components/landing/content";
+import { CATALOG_PLANS, FAQS, LINKS, OPENING_OFFER, erpPrice } from "@/components/landing/content";
 import { getShowcase } from "@/components/landing/showcase";
-import { PLANS } from "@/lib/plans";
 import ModuleCatalog from "./ModuleCatalog";
 import ProductShowcase from "./ProductShowcase";
 import SiteShell from "./SiteShell";
 import { RUBROS } from "./data/rubros";
-import { IconTile, BrandIcon, type BrandIconName } from "./brand";
-import ModuleAssembly from "./ModuleAssembly";
-import { ERP_ASSEMBLY } from "./visuals";
+import { IconTile, BrandIcon } from "./brand";
+import CustomPlanBanner from "./CustomPlanBanner";
+import IsoScene, { IsoHero } from "./iso/IsoScene";
+import { hasScene, type SceneName } from "./iso/scenes";
 import { CountUp, HeroSky, Reveal } from "./motion";
 import { ACCENTS } from "./theme";
 import { ButtonLink, FaqList, SectionHeading, container, h2Class, muted, sectionY, swipeItem } from "./ui";
@@ -18,7 +18,7 @@ import { ButtonLink, FaqList, SectionHeading, container, h2Class, muted, section
 const PRODUCTS = [
   {
     accent: "cyberpos" as const,
-    glyph: "cyberpos" as BrandIconName,
+    scene: "erp" as SceneName,
     name: "ERP",
     kicker: "Ventas, facturación y gestión",
     cta: "Conocer el ERP",
@@ -28,17 +28,17 @@ const PRODUCTS = [
   },
   {
     accent: "catalogo" as const,
-    glyph: "catalogo" as BrandIconName,
+    scene: "catalogo" as SceneName,
     name: "Catálogo Digital",
     kicker: "Tienda online por WhatsApp",
     cta: "Conocer Catálogo Digital",
     text: "Tu catálogo con fotos, precios y carrito: el cliente arma su pedido y te llega por WhatsApp. Sin comisión por venta.",
-    price: `Desde S/ ${(PLANS.starter.yearlyPrice / 12).toFixed(2)} al mes`,
+    price: `Desde ${CATALOG_PLANS.starter.price} al mes`,
     href: "/catalogo-digital",
   },
   {
     accent: "onturn" as const,
-    glyph: "onturn" as BrandIconName,
+    scene: "onturn" as SceneName,
     name: "OnTurn",
     kicker: "Reservas online con cita",
     cta: "Conocer OnTurn",
@@ -47,6 +47,15 @@ const PRODUCTS = [
     href: "/onturn",
   },
 ];
+
+/** El objeto en 3D de una tarjeta, sobre un fondo claro. */
+function CardScene({ name, className = "" }: { name: SceneName; className?: string }) {
+  return (
+    <div className={`-mx-2 -mt-2 overflow-hidden rounded-[16px] px-4 pb-3 pt-4 ${className}`}>
+      <IsoScene name={name} decorative className="mx-auto h-[190px] w-full transition-transform duration-500 group-hover:scale-[1.05] motion-reduce:transition-none" />
+    </div>
+  );
+}
 
 export default async function HomePage() {
   const showcase = await getShowcase();
@@ -93,8 +102,8 @@ export default async function HomePage() {
             </ul>
           </div>
 
-          <div className="min-w-0 flex-[1_1_440px] lg:self-start">
-            <ModuleAssembly spec={ERP_ASSEMBLY} />
+          <div className="min-w-0 flex-[1_1_440px]">
+            <IsoHero className="mx-auto w-full max-w-[400px] sm:max-w-[600px]" />
           </div>
         </div>
       </section>
@@ -115,15 +124,13 @@ export default async function HomePage() {
           />
           <p className="text-sm text-site-text-faint md:hidden">Desliza para ver más</p>
           <SwipeRow label="Productos de Createam" className="md:grid md:grid-cols-3 md:gap-4">
-            {PRODUCTS.map(({ accent, glyph, name, kicker, text, price, href, cta }, index) => (
+            {PRODUCTS.map(({ accent, scene, name, kicker, text, price, href, cta }, index) => (
               <Reveal key={name} delay={index * 0.08} className={`${swipeItem} md:basis-auto`}>
                 <Link
                   href={href}
                   className="group flex h-full flex-col gap-3 rounded-[22px] border border-site-line bg-site-bg p-6 transition-[box-shadow,transform] duration-300 hover:-translate-y-1 hover:shadow-[0_18px_40px_rgba(11,27,58,0.12)] motion-reduce:hover:translate-y-0"
                 >
-                  <IconTile accent={accent} variant="solid" size="lg">
-                    <BrandIcon name={glyph} className="h-[26px] w-[26px]" />
-                  </IconTile>
+                  <CardScene name={scene} className="bg-white" />
                 <span className="text-xs font-bold uppercase tracking-wider text-site-text-faint">{kicker}</span>
                 <h3 className="font-landing-display text-[28px] font-extrabold leading-none">{name}</h3>
                 <p className={`text-[15px] ${muted}`}>{text}</p>
@@ -146,12 +153,8 @@ export default async function HomePage() {
               href={`/${r.slug}`}
               className="group flex h-full flex-col gap-2 rounded-[20px] border border-site-line bg-white p-6 transition-[box-shadow,transform] duration-300 hover:-translate-y-1 hover:shadow-[0_16px_36px_rgba(11,27,58,0.10)] motion-reduce:hover:translate-y-0"
             >
-              <div className="mb-1 flex items-center justify-between gap-3">
-                <IconTile accent={r.accent}>
-                  <BrandIcon name={r.glyph} className="h-5 w-5" />
-                </IconTile>
-                <span className={`rounded-full px-2.5 py-1 text-xs font-bold ${ACCENTS[r.accent].tag}`}>{r.product}</span>
-              </div>
+              <CardScene name={hasScene(r.slug) ? r.slug : "erp"} className="bg-site-bg" />
+              <span className={`mb-0.5 mt-2 self-start rounded-full px-2.5 py-1 text-xs font-bold ${ACCENTS[r.accent].tag}`}>{r.product}</span>
               <h3 className="font-landing-body text-[19px] font-bold">{r.name}</h3>
               <p className={`text-[15px] ${muted}`}>{r.navText}</p>
               <span className={`mt-auto pt-1 font-bold ${ACCENTS[r.accent].text}`}>Ver la solución →</span>
@@ -163,12 +166,8 @@ export default async function HomePage() {
             href="/erp#a-tu-medida"
             className="group flex h-full flex-col gap-2 rounded-[20px] border border-site-soft-line bg-site-soft p-6 transition-[box-shadow,transform] duration-300 hover:-translate-y-1 hover:shadow-[0_16px_36px_rgba(4,120,87,0.14)] motion-reduce:hover:translate-y-0"
           >
-            <div className="mb-1 flex items-center justify-between gap-3">
-              <IconTile accent="cyberpos" variant="solid">
-                <BrandIcon name="medida" className="h-5 w-5" />
-              </IconTile>
-              <span className="rounded-full bg-white px-2.5 py-1 text-xs font-bold text-site-ink">A tu medida</span>
-            </div>
+            <CardScene name="medida" className="bg-white" />
+            <span className="mb-0.5 mt-2 self-start rounded-full bg-white px-2.5 py-1 text-xs font-bold text-site-ink">A tu medida</span>
             <h3 className="font-landing-body text-[19px] font-bold text-site-ink">¿Tu negocio es distinto?</h3>
             <p className="text-[15px] text-site-text-muted">
               Ferreterías, farmacias, talleres, distribuidoras o lo que hagas: armamos el ERP con los módulos que tu negocio busca.
@@ -188,22 +187,7 @@ export default async function HomePage() {
             lead="Además de los rubros de arriba, el ERP se configura para cualquier negocio: activas los módulos que usas, sumas otros cuando creces y, si necesitas algo especial, armamos un plan a tu medida."
           />
           <ModuleCatalog />
-          <Reveal className="flex flex-wrap items-center gap-x-8 gap-y-3.5 rounded-[20px] border border-site-soft-line bg-site-soft px-6 py-[22px]">
-            <div className="min-w-0 flex-[1_1_420px]">
-              <h3 className="font-landing-body text-lg font-bold text-site-ink">Plan a tu medida</h3>
-              <p className="mt-1 text-[15px] text-site-text-muted">
-                Cuéntanos cómo trabaja tu negocio y te armamos un plan solo con los módulos que usas, con inteligencia artificial si la necesitas.
-              </p>
-            </div>
-            <div className="flex flex-wrap gap-3">
-              <ButtonLink href={LINKS.whatsapp} accent="cyberpos" track="whatsapp_plan_a_medida" className="min-h-[48px]">
-                Armar mi plan
-              </ButtonLink>
-              <ButtonLink href="/erp" variant="outline" className="min-h-[48px]">
-                Conocer el ERP
-              </ButtonLink>
-            </div>
-          </Reveal>
+          <CustomPlanBanner />
         </div>
       </section>
 
@@ -230,15 +214,15 @@ export default async function HomePage() {
 
       <section id="precios" className="scroll-mt-20 border-y border-site-line bg-white">
         <div className={`${container} ${sectionY} flex flex-col gap-9`}>
-          <SectionHeading title="Precios claros, en soles" lead="Mensualidad fija por producto, sin permanencia. Empiezas gratis en los tres." />
+          <SectionHeading title="Precios claros, en soles" lead="Mensualidad fija por producto, con IGV incluido y sin permanencia. Empiezas gratis en los tres." />
           <div className="grid gap-4 md:grid-cols-3">
             {[
-              { name: "ERP", accent: "cyberpos" as const, price: "Gratis", note: "hasta por 1 año · planes desde S/ 19.90 al mes", href: "/precios#erp" },
+              { name: "ERP", accent: "cyberpos" as const, price: "Gratis", note: `hasta por 1 año · planes desde ${erpPrice("Emprendedor")} al mes`, href: "/precios#erp" },
               {
                 name: "Catálogo Digital",
                 accent: "catalogo" as const,
-                price: `S/ ${(PLANS.starter.yearlyPrice / 12).toFixed(2)}`,
-                note: "al mes pagando el año · pruébalo gratis",
+                price: CATALOG_PLANS.starter.price,
+                note: OPENING_OFFER.active ? "al mes, precio de apertura · pruébalo gratis" : "al mes · pruébalo gratis",
                 href: "/precios#catalogo",
               },
               { name: "OnTurn", accent: "onturn" as const, price: "Gratis", note: "hasta por 1 año", href: "/precios#onturn" },

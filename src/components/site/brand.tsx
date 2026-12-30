@@ -1,13 +1,20 @@
 import {
+  BookOpen,
+  Boxes,
   CalendarCheck,
+  FileCheck,
   Handshake,
   LayoutDashboard,
+  MessagesSquare,
   Ruler,
   Scissors,
   ShoppingBag,
+  ShoppingCart,
   SlidersHorizontal,
   Store,
+  Truck,
   UtensilsCrossed,
+  Wrench,
   type LucideIcon,
 } from "lucide-react";
 import type { Accent } from "./theme";
@@ -103,8 +110,10 @@ export function IconTile({
   );
 }
 
-// Íconos de productos, rubros y aliados.
-export type BrandIconName = "cyberpos" | "catalogo" | "onturn" | "aliados" | "restaurantes" | "bodegas" | "fabricacion" | "barberias" | "medida";
+// Íconos de productos, rubros, aliados y módulos.
+export type BrandIconName =
+  | "cyberpos" | "catalogo" | "onturn" | "aliados" | "restaurantes" | "bodegas" | "fabricacion" | "barberias" | "medida"
+  | "venta" | "sunat" | "guias" | "inventario" | "contabilidad" | "crm" | "servicio";
 
 export const BRAND_ICONS: Record<BrandIconName, LucideIcon> = {
   cyberpos: LayoutDashboard,
@@ -116,6 +125,13 @@ export const BRAND_ICONS: Record<BrandIconName, LucideIcon> = {
   fabricacion: Ruler,
   barberias: Scissors,
   medida: SlidersHorizontal,
+  venta: ShoppingCart,
+  sunat: FileCheck,
+  guias: Truck,
+  inventario: Boxes,
+  contabilidad: BookOpen,
+  crm: MessagesSquare,
+  servicio: Wrench,
 };
 
 export function BrandIcon({ name, className = "h-5 w-5" }: { name: BrandIconName; className?: string }) {

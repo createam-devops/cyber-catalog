@@ -56,6 +56,7 @@ import {
   Zap,
   type LucideIcon,
 } from "lucide-react";
+import { erpPrice } from "@/components/landing/content";
 import type { Faq, FeatureItem } from "../ui";
 
 // Módulos del ERP: el catálogo completo (MODULE_GROUPS) y las páginas de los
@@ -139,6 +140,7 @@ export const MODULE_GROUPS: ModuleGroup[] = [
     icon: Wrench,
     modules: [
       { name: "Órdenes de servicio", text: "Técnico, diagnóstico, repuestos, fotos y firma.", page: "ordenes-de-servicio" },
+      { name: "Gestión de proyectos", text: "Etapas, entregables, tareas y responsables, con el historial de cada trabajo." },
       { name: "Agenda y garantías", text: "Calendario del equipo y garantías con constancia en PDF." },
       { name: "Productos a medida", text: "Cotización por m² o metro lineal con el precio calculado solo.", href: "/fabricacion-a-medida" },
       { name: "Optimizador de corte", text: "Planchas y perfiles con menos desperdicio.", href: "/fabricacion-a-medida" },
@@ -264,7 +266,7 @@ export const MODULE_PAGES: ModulePageData[] = [
       { question: "¿Puedo emitir boletas y facturas desde el punto de venta?", answer: "Sí, desde el plan Emprendedor: al cobrar eliges boleta o factura y se envía a SUNAT." },
       {
         question: "¿Cuánto cuesta?",
-        answer: "Empiezas con el plan gratis, hasta por un año, con un usuario y una caja. Los planes con facturación electrónica empiezan en S/ 19.90 al mes.",
+        answer: `Empiezas con el plan gratis, hasta por un año, con un usuario y una caja. Los planes con facturación electrónica empiezan en ${erpPrice("Emprendedor")} al mes.`,
       },
     ],
     closing: { title: "Haz tu primera venta hoy", text: "Crea tu cuenta gratis, carga tus productos y empieza a vender en minutos." },
@@ -277,7 +279,7 @@ export const MODULE_PAGES: ModulePageData[] = [
     meta: {
       title: "Sistema de facturación electrónica SUNAT | Createam",
       description:
-        "Emite boletas y facturas SUNAT desde tu caja, con notas de crédito, resumen diario y bajas. Envíalas por correo o WhatsApp. Desde S/ 19.90 al mes.",
+        `Emite boletas y facturas SUNAT desde tu caja, con notas de crédito, resumen diario y bajas. Envíalas por correo o WhatsApp. Desde ${erpPrice("Emprendedor")} al mes.`,
     },
     hero: {
       title: "Sistema de facturación electrónica SUNAT",
@@ -285,7 +287,7 @@ export const MODULE_PAGES: ModulePageData[] = [
       points: ["Boletas y facturas al vender", "Constancia de SUNAT guardada", "Tu cliente lo recibe por WhatsApp"],
       image: VENDER_IMAGE,
     },
-    planNote: "Desde el plan Emprendedor, S/ 19.90 al mes",
+    planNote: `Desde el plan Emprendedor, ${erpPrice("Emprendedor")} al mes`,
     featuresTitle: "Todo en regla con SUNAT, sin papeleo",
     features: [
       { icon: Receipt, title: "Boletas y facturas electrónicas", text: "En soles, dólares o euros, con operaciones gravadas, exoneradas, inafectas, gratuitas y de exportación." },
@@ -319,7 +321,7 @@ export const MODULE_PAGES: ModulePageData[] = [
       { question: "¿Cómo recibe mi cliente su comprobante?", answer: "Impreso en tu ticketera, por correo con el PDF, el XML y la constancia, o por WhatsApp con un enlace. También puede buscarlo en línea con sus datos." },
       { question: "¿Puedo anular una factura?", answer: "Sí, con una nota de crédito o con la comunicación de baja dentro del plazo de SUNAT. El ERP te avisa antes de que el plazo venza." },
       { question: "¿Me sirve para el SIRE?", answer: "Descargas el registro de ventas del mes en Excel para cuadrarlo con la propuesta del SIRE." },
-      { question: "¿Desde qué plan puedo facturar?", answer: "Desde el plan Emprendedor, a S/ 19.90 al mes. Mype y Empresarial suman el envío automático con reintentos y las notas de débito." },
+      { question: "¿Desde qué plan puedo facturar?", answer: `Desde el plan Emprendedor, a ${erpPrice("Emprendedor")} al mes. Mype y Empresarial suman el envío automático con reintentos y las notas de débito.` },
     ],
     closing: { title: "Empieza a facturar electrónicamente", text: "Crea tu cuenta y te ayudamos a configurar tu certificado y tus series." },
   },
@@ -338,7 +340,7 @@ export const MODULE_PAGES: ModulePageData[] = [
       lead: "Despacha en regla en minutos, sin volver a escribir los datos de tu transporte.",
       points: ["Aceptada por SUNAT antes de salir", "Transportistas guardados", "Traslados entre almacenes"],
     },
-    planNote: "Desde el plan Mype",
+    planNote: "Se agrega a tu plan del ERP como adicional",
     featuresTitle: "Tu mercadería sale en regla",
     features: [
       { icon: Truck, title: "Guía de remisión electrónica", text: "La emites desde el ERP y sigues su estado en SUNAT hasta que queda aceptada." },
@@ -353,9 +355,9 @@ export const MODULE_PAGES: ModulePageData[] = [
       { question: "¿Qué es la guía de remisión electrónica?", answer: "Es el documento que SUNAT exige para trasladar mercadería. Se emite antes de que empiece el traslado y viaja con la carga." },
       { question: "¿Puedo usarla para mover mercadería entre mis almacenes?", answer: "Sí. El ERP registra el traslado entre tus almacenes y emite su guía." },
       { question: "¿Cómo recibe el transportista la guía?", answer: "Con un enlace al PDF y al XML que puedes enviar por WhatsApp o correo." },
-      { question: "¿Desde qué plan?", answer: "Las guías de remisión vienen desde el plan Mype, a S/ 29.90 al mes." },
+      { question: "¿En qué plan vienen las guías?", answer: "Se agregan a tu plan del ERP como adicional. Nos dices cuántas emites al mes y te damos el precio exacto antes de pagar." },
     ],
-    closing: { title: "Despacha hoy con tu guía electrónica", text: "Crea tu cuenta y emite tu primera guía de remisión." },
+    closing: { title: "Despacha hoy con tu guía electrónica", text: "Agrega las guías a tu plan y emite la primera desde el ERP." },
   },
   {
     slug: "inventario",
@@ -451,7 +453,7 @@ export const MODULE_PAGES: ModulePageData[] = [
       { question: "¿Reemplaza a mi contador?", answer: "No: le ahorra la digitación. Tu contador recibe los asientos de cada operación y los libros en Excel, y se dedica a revisar y declarar." },
       { question: "¿De dónde salen los asientos?", answer: "De cada venta, compra, cobro, movimiento de caja e inventario. Las reglas que los arman se pueden ver en el módulo." },
       { question: "¿Qué puedo exportar?", answer: "El libro diario y el balance de comprobación en Excel, juntos o por separado." },
-      { question: "¿Desde qué plan?", answer: "La contabilidad viene desde el plan Mype, a S/ 29.90 al mes." },
+      { question: "¿Desde qué plan?", answer: `La contabilidad viene desde el plan Mype, a ${erpPrice("Mype")} al mes.` },
       { question: "Soy contador, ¿puedo usarlo con mis clientes?", answer: "Sí. Conoce el Programa de Aliados: llevas la contabilidad de tus clientes desde el ERP y ganas cada mes." },
     ],
     closing: { title: "Ten tu contabilidad al día cada mes", text: "Crea tu cuenta y mira cómo cada venta arma su asiento." },
@@ -471,7 +473,7 @@ export const MODULE_PAGES: ModulePageData[] = [
       lead: "Todos tus chats y leads en una sola bandeja. Tu equipo responde rápido y no se escapa ninguna venta.",
       points: ["Varias líneas de WhatsApp", "Leads de Meta Ads al instante", "Chatbot e IA fuera de horario"],
     },
-    planNote: "Se activa en tu plan del ERP · Te ayudamos a conectar tus canales",
+    planNote: "Se agrega a tu plan del ERP como adicional · Te ayudamos a conectar tus canales",
     secondaryCta: { label: "Pedir una demostración", href: "https://wa.me/51945111310", track: "crm_demo" },
     featuresTitle: "Todos tus canales, una sola bandeja",
     featuresLead: "WhatsApp, Instagram y Messenger en el mismo lugar, en tiempo real y sin compartir el celular.",
@@ -529,6 +531,7 @@ export const MODULE_PAGES: ModulePageData[] = [
         answer:
           "La línea oficial usa la API de WhatsApp Business de Meta: es la forma aprobada para empresas y permite plantillas y envíos masivos, pero el número deja de usarse en la app del celular. La línea por QR se vincula como WhatsApp Web, sigue funcionando en tu celular y trae reglas para cuidar el número, como topes diarios.",
       },
+      { question: "¿En qué plan viene el CRM?", answer: "Se agrega a tu plan del ERP como adicional. Nos dices qué canales y cuántos asesores tienes y te damos el precio exacto antes de pagar." },
       { question: "¿Cuántos asesores pueden atender a la vez?", answer: "Todos los usuarios de tu plan. Cada asesor ve sus chats y el supervisor ve todos y puede reasignarlos." },
       {
         question: "¿Cuánto cobra Meta por los mensajes?",

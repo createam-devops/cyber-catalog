@@ -149,6 +149,117 @@
 }
 
 /*
+ * Piezas en 3D del sitio (src/components/site/iso).
+ * - En reposo, el objeto entero y sus capas flotan apenas, sin parar.
+ * - Con el cursor encima (data-iso-open, lo pone IsoStage) se desarma del todo.
+ * La capa de más arriba (orden 0) sale primero y vuelve última: así ninguna
+ * atraviesa a otra, ni siquiera si el cursor entra y sale a medio camino.
+ */
+@keyframes iso-bob {
+  from { transform: translateY(3px); }
+  to { transform: translateY(-4px); }
+}
+@keyframes iso-breathe {
+  from { transform: translate(calc(var(--mx) * 0.02), calc(var(--my) * 0.02)); }
+  to { transform: translate(calc(var(--mx) * 0.11), calc(var(--my) * 0.11)); }
+}
+@keyframes iso-travel {
+  0%, 4% { transform: translate(0, 0); opacity: 1; }
+  22% { transform: translate(var(--t0x), var(--t0y)); }
+  46% { transform: translate(var(--t1x), var(--t1y)); }
+  66% { transform: translate(var(--t2x), var(--t2y)); opacity: 1; }
+  67% { transform: translate(var(--t2x), var(--t2y)); opacity: 0; }
+  68% { transform: translate(0, 0); opacity: 0; }
+  84%, 100% { transform: translate(0, 0); opacity: 1; }
+}
+@keyframes iso-spin {
+  to { transform: rotate(360deg); }
+}
+@keyframes iso-stripes {
+  to { transform: translateY(-60px); }
+}
+@keyframes iso-flow {
+  to { stroke-dashoffset: -24; }
+}
+.iso-o0 { --iso-in: 0s; --iso-out: 0.21s; }
+.iso-o1 { --iso-in: 0.07s; --iso-out: 0.14s; }
+.iso-o2 { --iso-in: 0.14s; --iso-out: 0.07s; }
+.iso-o3 { --iso-in: 0.21s; --iso-out: 0s; }
+.iso-stage > svg {
+  animation: iso-bob 3.4s ease-in-out infinite alternate;
+}
+.iso-layer {
+  transform: translate(0, 0);
+  transition: transform 0.8s cubic-bezier(0.45, 0, 0.2, 1) calc(var(--iso-out) + var(--iso-delay, 0s) * 0.2);
+}
+.iso-breathe {
+  animation: iso-breathe 2.6s ease-in-out calc(var(--iso-delay, 0s) * -2) infinite alternate both;
+}
+.iso-guide {
+  transform-box: fill-box;
+  transform-origin: 50% 0;
+  transform: scaleY(0);
+  opacity: 0;
+  transition: transform 0.8s cubic-bezier(0.45, 0, 0.2, 1), opacity 0.3s;
+  transition-delay: calc(var(--iso-out) + var(--iso-delay, 0s) * 0.2);
+}
+.iso-shade {
+  opacity: 0.3;
+  transition: opacity 0.8s ease calc(var(--iso-out) + var(--iso-delay, 0s) * 0.2);
+}
+[data-iso-open] .iso-layer {
+  transform: translate(var(--mx), var(--my));
+  transition-timing-function: cubic-bezier(0.25, 1.2, 0.4, 1);
+  transition-delay: calc(var(--iso-in) + var(--iso-delay, 0s) * 0.2);
+}
+[data-iso-open] .iso-guide {
+  transform: scaleY(1);
+  opacity: 0.9;
+  transition-delay: calc(var(--iso-in) + var(--iso-delay, 0s) * 0.2);
+}
+[data-iso-open] .iso-shade {
+  opacity: 0.1;
+  transition-delay: calc(var(--iso-in) + var(--iso-delay, 0s) * 0.2);
+}
+.iso-travel[data-iso-go] {
+  animation: iso-travel 4.4s ease-in-out infinite;
+}
+.iso-spin {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: iso-spin 30s linear infinite;
+}
+.iso-stripes {
+  animation: iso-stripes 8s linear infinite;
+}
+.iso-flow {
+  animation: iso-flow 3s linear infinite;
+}
+.iso-stage > svg,
+.iso-breathe,
+.iso-travel[data-iso-go],
+.iso-spin,
+.iso-stripes,
+.iso-flow {
+  animation-play-state: var(--iso-state, running);
+}
+@media (prefers-reduced-motion: reduce) {
+  .iso-stage > svg,
+  .iso-breathe,
+  .iso-travel[data-iso-go],
+  .iso-spin,
+  .iso-stripes,
+  .iso-flow {
+    animation: none;
+  }
+  .iso-layer,
+  .iso-guide,
+  .iso-shade {
+    transition: none;
+  }
+}
+
+/*
  * Constelación de la identidad (src/components/site/ModuleAssembly.tsx): las
  * estrellas del fondo titilan solo mientras se ve (--orbit-state).
  */
